@@ -40,7 +40,7 @@ int main(int argc, char** argv) {
     unsigned long long answer1 = 0;
     work(attempts, limit, answer1);
     std::clock_t c2 = std::clock();
-    std::cout << "Result: " << answer1 << "\nCPU time: "
+    std::cout << "Result: " << answer1 << "\nElapsed time: "
               << static_cast<double>(c2 - c1) / CLOCKS_PER_SEC << " sec\n";
 
     std::cout << "\nTask 1.3, one after another\n";

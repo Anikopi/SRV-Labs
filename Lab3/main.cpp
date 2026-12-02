@@ -1,5 +1,6 @@
 #include <iostream>
 #include <mutex>
+#include <string>
 #include <thread>
 
 std::mutex bag_mutex;
@@ -8,13 +9,14 @@ int Bob_coins;
 int Tom_coins;
 int grave_coins;
 int start_amount;
+int turn;
 
-void coin_sharing(const std::string& name, int& pocket, int& friend_pocket) {
+void coin_sharing(const std::string& name, int& pocket, int& friend_pocket, int id) {
     for (;;) {
         std::unique_lock<std::mutex> guard(bag_mutex);
         if (coins <= 0) return;
 
-        if (pocket > friend_pocket) {
+        if (turn != id) {
             guard.unlock();
             std::this_thread::yield();
             continue;
@@ -27,6 +29,7 @@ void coin_sharing(const std::string& name, int& pocket, int& friend_pocket) {
             --coins;
             ++pocket;
         }
+        turn = 1 - turn;
         std::cout << name << " | own=" << pocket << " other=" << friend_pocket
                   << " bag=" << coins << " grave=" << grave_coins << std::endl;
     }
@@ -35,8 +38,9 @@ void coin_sharing(const std::string& name, int& pocket, int& friend_pocket) {
 void divide_coins(int number) {
     coins = start_amount = number;
     Bob_coins = Tom_coins = grave_coins = 0;
-    std::thread bob(coin_sharing, "Bob", std::ref(Bob_coins), std::ref(Tom_coins));
-    std::thread tom(coin_sharing, "Tom", std::ref(Tom_coins), std::ref(Bob_coins));
+    turn = 0;
+    std::thread bob(coin_sharing, "Bob", std::ref(Bob_coins), std::ref(Tom_coins), 0);
+    std::thread tom(coin_sharing, "Tom", std::ref(Tom_coins), std::ref(Bob_coins), 1);
     bob.join();
     tom.join();
     std::cout << "Result for " << number << ": Bob=" << Bob_coins << ", Tom=" << Tom_coins

@@ -8,11 +8,11 @@ Task 1.1, fixed cycle
 
 Task 1.2, 10!
 Result: 3628800
-CPU time: 0.104 sec
+Elapsed time: 0.094 sec
 
 Task 1.3, one after another
 Answers: 3628800, 3628800
-Elapsed: 0.206094 sec
+Elapsed: 0.19679 sec
 Task 1.3, std::thread
 Answers: 3628800, 3628800
-Elapsed: 0.101222 sec
+Elapsed: 0.100566 sec
