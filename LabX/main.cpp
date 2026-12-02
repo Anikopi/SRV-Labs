@@ -23,33 +23,45 @@ struct StackNode {
 };
 
 template<typename T>
+struct StackVersion {
+    StackNode<T>* top;
+    unsigned long long number;
+};
+
+template<typename T>
 class VersionedStack {
     using Node = StackNode<T>;
-    std::atomic<Node*> first{nullptr};
-    std::atomic<unsigned long long> revision{0};
+    using Version = StackVersion<T>;
+    Version initial{nullptr, 0};
+    std::atomic<Version*> current{&initial};
     std::vector<Node*> retired;
+    std::vector<Version*> history;
 public:
     void change(const std::vector<T>& fresh, int pops) {
-        Node* base = first.load(std::memory_order_relaxed);
+        Version* old = current.load(std::memory_order_relaxed);
+        Node* base = old->top;
         while (pops-- > 0 && base != nullptr) {
             retired.push_back(base);
             base = base->next;
         }
-        const unsigned long long version = revision.load(std::memory_order_relaxed) + 1;
+        const unsigned long long version = old->number + 1;
         for (const auto& item : fresh) {
             base = new Node{item, base, version};
         }
-        first.store(base, std::memory_order_release);
-        revision.store(version, std::memory_order_release);
+        Version* next = new Version{base, version};
+        history.push_back(next);
+        current.store(next, std::memory_order_release);
     }
-    Node* read() const { return first.load(std::memory_order_acquire); }
-    unsigned long long versions() const { return revision.load(); }
+    const Version* read() const { return current.load(std::memory_order_acquire); }
+    unsigned long long versions() const { return current.load(std::memory_order_acquire)->number; }
     void destroy_all() {
-        Node* p = first.load();
+        Node* p = current.load()->top;
         while (p) { Node* n = p->next; delete p; p = n; }
         for (Node* n : retired) delete n;
+        for (Version* v : history) delete v;
         retired.clear();
-        first.store(nullptr);
+        history.clear();
+        current.store(&initial);
     }
 };
 
@@ -88,11 +100,14 @@ int main() {
     std::atomic<bool> active{true};
     std::atomic<int> bad{0};
     unsigned long long read_total[readers_count]{};
+    unsigned long long version_total[readers_count]{};
+    unsigned long long last_read[readers_count]{};
 
     std::thread producer([&]() {
         std::mt19937 gen(seed);
         while (active) {
-            auto* top = stack.read();
+            auto* state = stack.read();
+            auto* top = state->top;
             const double old_x = top ? top->position.x : -h;
             int additions = 0;
             int removals = 0;
@@ -126,8 +141,12 @@ int main() {
         consumers.emplace_back([&, i]() {
             while (active) {
                 auto* version = stack.read();
-                if (!consistent(version, h)) bad.fetch_add(1);
+                if (!consistent(version->top, h)) bad.fetch_add(1);
                 ++read_total[i];
+                if (version->number != last_read[i]) {
+                    ++version_total[i];
+                    last_read[i] = version->number;
+                }
             }
         });
     }
@@ -149,7 +168,10 @@ int main() {
 
     std::cout << "Stress test: N=" << n << ", step=" << h << ", seed=" << seed << ", time=" << seconds << " sec\n";
     std::cout << "Published versions: " << stack.versions() << '\n';
-    for (int i = 0; i < readers_count; ++i) std::cout << "Reader #" << i + 1 << " reads: " << read_total[i] << '\n';
+    for (int i = 0; i < readers_count; ++i) {
+        std::cout << "Reader #" << i + 1 << ": " << version_total[i]
+                  << " different versions, " << read_total[i] << " checks\n";
+    }
     std::cout << "Bad snapshots: " << bad << '\n';
     if (measurements) std::cout << "Memory average/peak: " << sum / measurements << "/" << maximum << " KB\n";
     stack.destroy_all();

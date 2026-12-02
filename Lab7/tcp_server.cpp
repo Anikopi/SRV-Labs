@@ -4,6 +4,32 @@
 #include <ws2tcpip.h>
 #pragma comment(lib, "ws2_32.lib")
 
+static bool send_message(SOCKET socket, const std::string& message) {
+    std::string data = message + "\n";
+    std::size_t position = 0;
+    while (position < data.length()) {
+        int result = send(socket, data.c_str() + position, static_cast<int>(data.length() - position), 0);
+        if (result <= 0) return false;
+        position += result;
+    }
+    return true;
+}
+
+static bool receive_message(SOCKET socket, std::string& message, std::string& saved) {
+    for (;;) {
+        std::size_t newline = saved.find('\n');
+        if (newline != std::string::npos) {
+            message = saved.substr(0, newline);
+            saved.erase(0, newline + 1);
+            return true;
+        }
+        char part[1024];
+        int size = recv(socket, part, sizeof(part), 0);
+        if (size <= 0) return false;
+        saved.append(part, size);
+    }
+}
+
 int main() {
     WSADATA data;
     if (WSAStartup(MAKEWORD(2, 2), &data) != 0) return 1;
@@ -18,14 +44,12 @@ int main() {
     SOCKET client = accept(listening, nullptr, nullptr);
     if (client == INVALID_SOCKET) return 1;
     std::cout << "Client connected\n";
-    char buffer[2048];
-    while (true) {
-        int bytes = recv(client, buffer, sizeof(buffer), 0);
-        if (bytes <= 0) break;
-        std::string text(buffer, bytes);
-        std::cout << "Message: " << text << '\n';
-        send(client, text.c_str(), bytes, 0);
-        if (text == "#exit") break;
+    std::string saved;
+    std::string message;
+    while (receive_message(client, message, saved)) {
+        std::cout << "Message: " << message << '\n';
+        if (message == "#exit") break;
+        if (!send_message(client, message)) break;
     }
     closesocket(client);
     closesocket(listening);

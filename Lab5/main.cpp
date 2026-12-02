@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <semaphore>
@@ -20,6 +21,7 @@ struct TableState {
     int eaters_left = 3;
     int answers = 0;
     bool food_ready = false;
+    bool has_turn[3]{false, false, false};
     std::atomic<bool> finish{false};
     const char* reason = "";
 };
@@ -28,22 +30,29 @@ static void eater(TableState& state, int index, int portion) {
     for (;;) {
         std::unique_lock<SemaphoreMutex> lock(state.access);
         if (state.finish || !state.is_eating[index]) break;
-        if (!state.food_ready) {
+        if (!state.food_ready || !state.has_turn[index]) {
             lock.unlock();
             std::this_thread::yield();
             continue;
         }
-        if (state.plates[index] < portion) {
+        if (state.plates[index] <= 0) {
             state.finish = true;
             state.reason = "Kuka uvolili";
             break;
         }
-        state.plates[index] -= portion;
-        state.total_eaten[index] += portion;
+        int current = std::min(portion, state.plates[index]);
+        state.plates[index] -= current;
+        state.total_eaten[index] += current;
+        state.has_turn[index] = false;
         --state.answers;
         if (state.total_eaten[index] > 10000) {
             state.is_eating[index] = false;
             --state.eaters_left;
+        }
+        if (state.plates[index] == 0) {
+            state.finish = true;
+            state.reason = "Kuka uvolili";
+            break;
         }
         if (state.eaters_left == 0) {
             state.finish = true;
@@ -61,9 +70,10 @@ static void cook(TableState& state, int production) {
         {
             std::lock_guard<SemaphoreMutex> lock(state.access);
             if (!state.food_ready && state.eaters_left > 0) {
-                state.plates[0] += production;
-                state.plates[1] += production;
-                state.plates[2] += production;
+                for (int i = 0; i < 3; ++i) {
+                    state.plates[i] += production;
+                    if (state.is_eating[i]) state.has_turn[i] = true;
+                }
                 state.answers = state.eaters_left;
                 state.food_ready = true;
             }

@@ -1,17 +1,15 @@
+$ main.exe
 Test 1: portion=100, production=1
 Kuka uvolili
-Ate: 800 3000 2300
-Plates: 2221 21 721
-
+Ate: 3000 3031 3000
+Plates: 31 0 31
 
 Test 2: portion=100, production=1000
 Kuk ne poluchil zarplatu
 Ate: 10100 10100 10100
-Plates: 105900 105900 105900
-
+Plates: 93900 93900 93900
 
 Test 3: portion=3, production=3
 Kuk uvilnelsya sam
-Ate: 858 903 1047
-Plates: 3081 3036 2892
-
+Ate: 900 900 900
+Plates: 3000 3000 3000
