@@ -1,0 +1,14 @@
+Mutex is enabled
+thread 2 -> 0.010919261000
+thread 1 -> 0.010917639000
+thread 3 -> 0.013554410000
+
+Mutex is enabled
+thread 3 -> 0.013176846000
+thread 1 -> 0.013063892000
+thread 2 -> 0.014263303000
+
+Mutex is enabled
+thread 2 -> 0.010996130000
+thread 1 -> 0.011023821000
+thread 3 -> 0.013905014000

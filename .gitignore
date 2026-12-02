@@ -1,0 +1,7 @@
+build/
+build-debug/
+*.exe
+*.obj
+*.o
+Thumbs.db
+.DS_Store

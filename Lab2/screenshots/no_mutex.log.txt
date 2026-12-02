@@ -1,0 +1,9 @@
+Mutex is disabled
+thread 1 -> 0.015106998000
+thread 2 -> 0.015302027000
+thread 3 -> 0.016341446000
+
+Mutex is disabled
+thread 2 -> thread 1 -> 0.013742348000
+0.014527914000
+thread 3 -> 0.016362977000

@@ -1,0 +1,9 @@
+TCP server started on port 54001
+Connected by TCP. Command: #exit
+> Client connected
+Message: Hello from client
+Echo: Hello from client
+> Message: Test message
+Echo: Test message
+> Message: #exit
+TCP server stopped

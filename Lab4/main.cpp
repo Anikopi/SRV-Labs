@@ -1,0 +1,94 @@
+#include <atomic>
+#include <chrono>
+#include <iostream>
+#include <mutex>
+#include <thread>
+
+struct TableState {
+    std::mutex access;
+    int plates[3]{3000, 3000, 3000};
+    int total_eaten[3]{0, 0, 0};
+    bool is_eating[3]{true, true, true};
+    int eaters_left = 3;
+    int answers = 0;
+    bool food_ready = false;
+    std::atomic<bool> finish{false};
+    const char* reason = "";
+};
+
+static void eater(TableState& state, int index, int portion) {
+    for (;;) {
+        std::unique_lock<std::mutex> lock(state.access);
+        if (state.finish || !state.is_eating[index]) break;
+        if (!state.food_ready) {
+            lock.unlock();
+            std::this_thread::yield();
+            continue;
+        }
+        if (state.plates[index] < portion) {
+            state.finish = true;
+            state.reason = "Kuka uvolili";
+            break;
+        }
+        state.plates[index] -= portion;
+        state.total_eaten[index] += portion;
+        --state.answers;
+        if (state.total_eaten[index] > 10000) {
+            state.is_eating[index] = false;
+            --state.eaters_left;
+        }
+        if (state.eaters_left == 0) {
+            state.finish = true;
+            state.reason = "Kuk ne poluchil zarplatu";
+            break;
+        }
+        if (state.answers == 0) {
+            state.food_ready = false;
+        }
+    }
+}
+
+static void cook(TableState& state, int production) {
+    while (!state.finish) {
+        {
+            std::lock_guard<std::mutex> lock(state.access);
+            if (!state.food_ready && state.eaters_left > 0) {
+                state.plates[0] += production;
+                state.plates[1] += production;
+                state.plates[2] += production;
+                state.answers = state.eaters_left;
+                state.food_ready = true;
+            }
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+}
+
+static void experiment(int portion, int production, int number) {
+    std::cout << "Test " << number << ": portion=" << portion << ", production=" << production << '\n';
+    TableState state;
+    std::thread kitchen(cook, std::ref(state), production);
+    std::thread people[3];
+    for (int i = 0; i < 3; ++i) people[i] = std::thread(eater, std::ref(state), i, portion);
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+    {
+        std::lock_guard<std::mutex> lock(state.access);
+        if (!state.finish) {
+            state.finish = true;
+            state.reason = "Kuk uvilnelsya sam";
+        }
+    }
+    kitchen.join();
+    for (auto& person : people) person.join();
+    std::cout << state.reason << "\nAte:";
+    for (int value : state.total_eaten) std::cout << ' ' << value;
+    std::cout << "\nPlates:";
+    for (int value : state.plates) std::cout << ' ' << value;
+    std::cout << "\n\n";
+}
+
+int main() {
+    experiment(100, 1, 1);
+    experiment(100, 1000, 2);
+    experiment(3, 3, 3);
+}

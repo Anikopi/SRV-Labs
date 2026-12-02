@@ -1,0 +1,18 @@
+$ main.exe (Release)
+Task 1.1, fixed cycle
+4
+3
+2
+1
+0
+
+Task 1.2
+Result: 3628800
+CPU time: 0.002 sec
+
+Task 1.3, one after another
+Answers: 3628800, 3628800
+Elapsed: 0.0031512 sec
+Task 1.3, std::thread
+Answers: 3628800, 3628800
+Elapsed: 0.0045373 sec

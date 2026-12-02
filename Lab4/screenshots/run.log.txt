@@ -1,0 +1,17 @@
+Test 1: portion=100, production=1
+Kuka uvolili
+Ate: 1800 3000 2100
+Plates: 1224 24 924
+
+
+Test 2: portion=100, production=1000
+Kuk ne poluchil zarplatu
+Ate: 10100 10100 10100
+Plates: 111900 111900 111900
+
+
+Test 3: portion=3, production=3
+Kuk uvilnelsya sam
+Ate: 930 924 972
+Plates: 3015 3021 2973
+
