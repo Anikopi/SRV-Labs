@@ -1,0 +1,4 @@
+$ build\factorial.exe
+Result: 10! = 3628800
+Attempts: 10000000
+Elapsed time: 0.027 sec

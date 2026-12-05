@@ -1,0 +1,17 @@
+Debug
+$ build-debug\original.exe
+4
+3
+2
+1
+0
+Exit code: 3
+
+Release
+$ build\original.exe
+4
+3
+2
+1
+0
+Exit code: 3221225477 (0xC0000005, access violation)
