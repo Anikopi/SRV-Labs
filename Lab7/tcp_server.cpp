@@ -34,15 +34,35 @@ int main() {
     WSADATA data;
     if (WSAStartup(MAKEWORD(2, 2), &data) != 0) return 1;
     SOCKET listening = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    if (listening == INVALID_SOCKET) {
+        std::cerr << "socket failed, code " << WSAGetLastError() << '\n';
+        WSACleanup();
+        return 1;
+    }
     sockaddr_in address{};
     address.sin_family = AF_INET;
     address.sin_port = htons(54001);
     address.sin_addr.s_addr = INADDR_ANY;
-    bind(listening, reinterpret_cast<sockaddr*>(&address), sizeof(address));
-    listen(listening, SOMAXCONN);
+    if (bind(listening, reinterpret_cast<sockaddr*>(&address), sizeof(address)) == SOCKET_ERROR) {
+        std::cerr << "bind failed, code " << WSAGetLastError() << '\n';
+        closesocket(listening);
+        WSACleanup();
+        return 1;
+    }
+    if (listen(listening, SOMAXCONN) == SOCKET_ERROR) {
+        std::cerr << "listen failed, code " << WSAGetLastError() << '\n';
+        closesocket(listening);
+        WSACleanup();
+        return 1;
+    }
     std::cout << "TCP server started on port 54001\n";
     SOCKET client = accept(listening, nullptr, nullptr);
-    if (client == INVALID_SOCKET) return 1;
+    if (client == INVALID_SOCKET) {
+        std::cerr << "accept failed, code " << WSAGetLastError() << '\n';
+        closesocket(listening);
+        WSACleanup();
+        return 1;
+    }
     std::cout << "Client connected\n";
     std::string saved;
     std::string message;

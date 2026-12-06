@@ -11,6 +11,6 @@ Plates: 3000 3000 3000
 
 Test 3: portion=3, production=3
 Кук уволился сам!
-Ate: 981 981 981
-Plates: 3003 3003 3003
+Ate: 945 945 945
+Plates: 3000 3000 3000
 

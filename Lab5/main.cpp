@@ -69,6 +69,7 @@ static void cook(TableState& state, int production) {
     while (!state.finish) {
         {
             std::lock_guard<SemaphoreMutex> lock(state.access);
+            if (state.finish) return;
             if (!state.food_ready && state.eaters_left > 0) {
                 for (int i = 0; i < 3; ++i) {
                     state.plates[i] += production;

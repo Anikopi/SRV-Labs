@@ -1,3 +1,4 @@
+#include <exception>
 #include <iostream>
 #include <mutex>
 #include <string>
@@ -49,8 +50,25 @@ void divide_coins(int number) {
 }
 
 int main(int argc, char* argv[]) {
+    if (argc > 2) {
+        std::cerr << "Usage: main.exe [number of coins]\n";
+        return 1;
+    }
     if (argc == 2) {
-        divide_coins(std::stoi(argv[1]));
+        int number = 0;
+        try {
+            std::string argument = argv[1];
+            std::size_t position = 0;
+            number = std::stoi(argument, &position);
+            if (position != argument.size() || number < 0) {
+                std::cerr << "Enter a non-negative integer\n";
+                return 1;
+            }
+        } catch (const std::exception&) {
+            std::cerr << "Enter a non-negative integer\n";
+            return 1;
+        }
+        divide_coins(number);
         return 0;
     }
     const int tests[] = {0, 1, 2, 5, 100, 101};

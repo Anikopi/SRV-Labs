@@ -80,14 +80,15 @@ bool consistent(const StackNode<Position>* head, double h) {
     return true;
 }
 
-std::size_t working_set_kb() {
+bool working_set_kb(std::size_t& result) {
 #ifdef _WIN32
     PROCESS_MEMORY_COUNTERS counters{};
-    GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters));
-    return counters.WorkingSetSize / 1024;
-#else
-    return 0;
+    if (GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters))) {
+        result = counters.WorkingSetSize / 1024;
+        return true;
+    }
 #endif
+    return false;
 }
 
 int main() {
@@ -157,10 +158,12 @@ int main() {
     auto start = std::chrono::steady_clock::now();
     while (std::chrono::steady_clock::now() - start < std::chrono::seconds(seconds)) {
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
-        auto value = working_set_kb();
-        sum += value;
-        if (value > maximum) maximum = value;
-        ++measurements;
+        std::size_t value = 0;
+        if (working_set_kb(value)) {
+            sum += value;
+            if (value > maximum) maximum = value;
+            ++measurements;
+        }
     }
     active = false;
     producer.join();
@@ -173,6 +176,10 @@ int main() {
                   << " different versions, " << read_total[i] << " checks\n";
     }
     std::cout << "Bad snapshots: " << bad << '\n';
-    if (measurements) std::cout << "Memory average/peak: " << sum / measurements << "/" << maximum << " KB\n";
+    if (measurements) {
+        std::cout << "Memory average/peak: " << sum / measurements << "/" << maximum << " KB\n";
+    } else {
+        std::cout << "Memory: no successful measurements\n";
+    }
     stack.destroy_all();
 }

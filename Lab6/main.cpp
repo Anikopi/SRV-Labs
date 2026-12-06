@@ -2,6 +2,7 @@
 #include <coroutine>
 #include <iomanip>
 #include <iostream>
+#include <string>
 #include <thread>
 
 class Coro {
@@ -63,6 +64,7 @@ int main() {
     auto task = progress_work(steps);
     while (!task.finished()) {
         task.next();
+        if (task.finished()) break;
         draw_bar(task.current(), steps);
     }
     std::cout << "\nCompleted!" << std::endl;
