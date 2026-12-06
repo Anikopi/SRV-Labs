@@ -49,6 +49,16 @@ cmake --build Lab1/build
 
 В первой работе также собирается `original.exe`. Это исходный цикл из задания: после 0 индекс выходит за границы строки, поэтому программа может аварийно завершиться.
 
+Пункт 1.2 я дополнительно проверила в **Visual Studio 2022 Build Tools (MSVC)**:
+
+```powershell
+cmake -S Lab1 -B Lab1/build-msvc -G "Visual Studio 17 2022" -A x64
+cmake --build Lab1/build-msvc --config Debug
+cmake --build Lab1/build-msvc --config Release
+.\Lab1\build-msvc\Debug\factorial.exe
+.\Lab1\build-msvc\Release\factorial.exe
+```
+
 Для седьмой работы после сборки в `Lab7/build` появятся `udp_server`, `udp_client`, `tcp_server` и `tcp_client`. Сначала запускается сервер, затем клиент в другом терминале.
 
 ## Что находится в папках

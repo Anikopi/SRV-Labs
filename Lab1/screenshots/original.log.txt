@@ -1,5 +1,5 @@
 Debug
-$ build-debug\original.exe
+$ C:\Users\Ca2l5\Documents\Kimi\Workspaces\SRV\Готовые_лабораторные\Стефания_Федчева\Lab1\build-debug\original.exe
 4
 3
 2
@@ -8,7 +8,7 @@ $ build-debug\original.exe
 Exit code: 3
 
 Release
-$ build\original.exe
+$ C:\Users\Ca2l5\Documents\Kimi\Workspaces\SRV\Готовые_лабораторные\Стефания_Федчева\Lab1\build\original.exe
 4
 3
 2

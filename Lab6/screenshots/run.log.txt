@@ -1,4 +1,4 @@
-$ main.exe
+$ main.exe 
 Number from coroutine: 5207
 
 [S                                         ]   3.1%

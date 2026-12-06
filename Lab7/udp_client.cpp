@@ -17,8 +17,15 @@ int main() {
     while (true) {
         std::cout << "> ";
         if (!std::getline(std::cin, message)) message = "#exit";
-        sendto(sock, message.c_str(), static_cast<int>(message.size()), 0,
-               reinterpret_cast<sockaddr*>(&server), sizeof(server));
+        int result = sendto(sock, message.c_str(), static_cast<int>(message.size()), 0,
+                            reinterpret_cast<sockaddr*>(&server), sizeof(server));
+        if (result == SOCKET_ERROR) {
+            int error = WSAGetLastError();
+            std::cerr << "sendto error: " << error << '\n';
+            closesocket(sock);
+            WSACleanup();
+            return 1;
+        }
         if (message == "#exit") break;
     }
     closesocket(sock);

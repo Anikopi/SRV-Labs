@@ -1,9 +1,23 @@
+$ main.exe --no-mutex
 Mutex is disabled
-thread 1 -> 0.015106998000
-thread 2 -> 0.015302027000
-thread 3 -> 0.016341446000
+thread 1 -> thread 2 -> thread 3 -> 0.029895551000
+0.030091138000
+0.029822207000
 
+Run 1 finished
+
+$ main.exe --no-mutex
 Mutex is disabled
-thread 2 -> thread 1 -> 0.013742348000
-0.014527914000
-thread 3 -> 0.016362977000
+thread 1 -> thread 2 -> 0.029767681000
+thread 3 -> 0.029918526000
+0.029671922000
+
+Run 2 finished
+
+$ main.exe --no-mutex
+Mutex is disabled
+thread 1 -> thread 2 -> 0.0299402830000.029454422000
+
+thread 3 -> 0.029679000000
+
+Run 3 finished

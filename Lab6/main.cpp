@@ -29,11 +29,6 @@ private:
     std::coroutine_handle<promise_type> h;
 };
 
-Coro number_example() {
-    std::cout << "Number from coroutine: 5207" << std::endl;
-    co_return;
-}
-
 Coro progress_work(int steps) {
     int stage = 0;
     while (stage < steps) {
@@ -58,7 +53,11 @@ void draw_bar(int stage, int steps) {
 }
 
 int main() {
-    auto example = number_example();
+    auto number_example = [](int number) -> Coro {
+        std::cout << "Number from coroutine: " << number << std::endl;
+        co_return;
+    };
+    auto example = number_example(5207);
     example.next();
     constexpr int steps = 32;
     auto task = progress_work(steps);

@@ -29,7 +29,7 @@ static void eater(TableState& state, int index, int portion) {
         }
         if (state.plates[index] <= 0) {
             state.finish = true;
-            state.reason = "Kuka uvolili";
+            state.reason = "Кука уволили";
             break;
         }
         int current = std::min(portion, state.plates[index]);
@@ -43,12 +43,12 @@ static void eater(TableState& state, int index, int portion) {
         }
         if (state.plates[index] == 0) {
             state.finish = true;
-            state.reason = "Kuka uvolili";
+            state.reason = "Кука уволили";
             break;
         }
         if (state.eaters_left == 0) {
             state.finish = true;
-            state.reason = "Kuk ne poluchil zarplatu";
+            state.reason = "Кук не получил зарплату.";
             break;
         }
         if (state.answers == 0) {
@@ -85,7 +85,7 @@ static void experiment(int portion, int production, int number) {
         std::lock_guard<std::mutex> lock(state.access);
         if (!state.finish) {
             state.finish = true;
-            state.reason = "Kuk uvilnelsya sam";
+            state.reason = "Кук уволился сам!";
         }
     }
     kitchen.join();
@@ -98,7 +98,7 @@ static void experiment(int portion, int production, int number) {
 }
 
 int main() {
-    experiment(100, 1, 1);
-    experiment(100, 1000, 2);
+    experiment(3001, 1, 1);
+    experiment(10100, 10100, 2);
     experiment(3, 3, 3);
 }

@@ -1,15 +1,16 @@
-$ main.exe
-Test 1: portion=100, production=1
-Kuka uvolili
-Ate: 3031 3000 3000
-Plates: 0 31 31
+$ main.exe 
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
 
-Test 2: portion=100, production=1000
-Kuk ne poluchil zarplatu
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
 Ate: 10100 10100 10100
-Plates: 93900 93900 93900
+Plates: 3000 3000 3000
 
 Test 3: portion=3, production=3
-Kuk uvilnelsya sam
-Ate: 939 939 939
-Plates: 3000 3000 3000
+Кук уволился сам!
+Ate: 981 981 981
+Plates: 3003 3003 3003
+

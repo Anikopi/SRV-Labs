@@ -1,14 +1,23 @@
+$ main.exe 
 Mutex is enabled
-thread 2 -> 0.014022862000
-thread 1 -> 0.014242359000
-thread 3 -> 0.016601395000
+thread 1 -> 0.030317679000
+thread 2 -> 0.030252770000
+thread 3 -> 0.030087732000
 
-Mutex is enabled
-thread 3 -> 0.015311245000
-thread 1 -> 0.015108816000
-thread 2 -> 0.016353189000
+Run 1 finished
 
+$ main.exe 
 Mutex is enabled
-thread 3 -> 0.015288073000
-thread 2 -> 0.011707908000
-thread 1 -> 0.015640991000
+thread 1 -> 0.029311841000
+thread 3 -> 0.029197465000
+thread 2 -> 0.029144899000
+
+Run 2 finished
+
+$ main.exe 
+Mutex is enabled
+thread 1 -> 0.030371480000
+thread 2 -> 0.030198800000
+thread 3 -> 0.030287269000
+
+Run 3 finished
