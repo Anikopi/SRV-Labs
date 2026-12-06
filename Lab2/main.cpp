@@ -2,6 +2,7 @@
 #include <iomanip>
 #include <iostream>
 #include <mutex>
+#include <string_view>
 #include <thread>
 
 std::mutex output_mutex;
@@ -23,7 +24,7 @@ void count_for_second(const char* tag, bool lock_output) {
 }
 
 int main(int argc, char* argv[]) {
-    const bool use_mutex = argc == 1;
+    const bool use_mutex = !(argc > 1 && std::string_view(argv[1]) == "--no-mutex");
     std::cout << std::fixed << std::setprecision(12);
     std::cout << (use_mutex ? "Mutex is enabled" : "Mutex is disabled") << '\n';
     std::thread t1(count_for_second, "thread 1", use_mutex);
