@@ -1,7 +1,16 @@
-build/
-build-debug/
-*.exe
+build*/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.ilk
 *.obj
 *.o
 Thumbs.db
 .DS_Store
+*.exe
+!screenshots/*.png
+
+# Локальное приложение к переписке
+/ai/current-request.txt

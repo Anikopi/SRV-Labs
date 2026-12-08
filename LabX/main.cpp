@@ -15,59 +15,53 @@ struct Position {
     double y;
 };
 
-template<typename T>
 struct StackNode {
-    T position;
+    Position position;
     StackNode* next{nullptr};
-    unsigned long long revision{0};
 };
 
-template<typename T>
 struct StackVersion {
-    StackNode<T>* top;
+    StackNode* top;
     unsigned long long number;
 };
 
-template<typename T>
 class VersionedStack {
-    using Node = StackNode<T>;
-    using Version = StackVersion<T>;
-    Version initial{nullptr, 0};
-    std::atomic<Version*> current{&initial};
-    std::vector<Node*> retired;
-    std::vector<Version*> history;
+    StackVersion initial{nullptr, 0};
+    std::atomic<StackVersion*> current{&initial};
+    std::vector<StackNode*> retired;
+    std::vector<StackVersion*> history;
 public:
-    void change(const std::vector<T>& fresh, int pops) {
-        Version* old = current.load(std::memory_order_relaxed);
-        Node* base = old->top;
+    void change(const std::vector<Position>& fresh, int pops) {
+        StackVersion* old = current.load(std::memory_order_relaxed);
+        StackNode* base = old->top;
         while (pops-- > 0 && base != nullptr) {
             retired.push_back(base);
             base = base->next;
         }
         const unsigned long long version = old->number + 1;
         for (const auto& item : fresh) {
-            base = new Node{item, base, version};
+            base = new StackNode{item, base};
         }
-        Version* next = new Version{base, version};
+        StackVersion* next = new StackVersion{base, version};
         history.push_back(next);
         current.store(next, std::memory_order_release);
     }
-    const Version* read() const { return current.load(std::memory_order_acquire); }
+    const StackVersion* read() const { return current.load(std::memory_order_acquire); }
     unsigned long long versions() const { return current.load(std::memory_order_acquire)->number; }
     void destroy_all() {
-        Node* p = current.load()->top;
-        while (p) { Node* n = p->next; delete p; p = n; }
-        for (Node* n : retired) delete n;
-        for (Version* v : history) delete v;
+        StackNode* p = current.load()->top;
+        while (p) { StackNode* n = p->next; delete p; p = n; }
+        for (StackNode* n : retired) delete n;
+        for (StackVersion* v : history) delete v;
         retired.clear();
         history.clear();
         current.store(&initial);
     }
 };
 
-bool consistent(const StackNode<Position>* head, double h) {
+bool consistent(const StackNode* head, double h) {
     const double tolerance = 1e-9;
-    const StackNode<Position>* prev = nullptr;
+    const StackNode* prev = nullptr;
     while (head) {
         const double x = head->position.x;
         const double y = head->position.y;
@@ -97,7 +91,7 @@ int main() {
     const int seed = 5207;
     const int seconds = 5;
     const int readers_count = 4;
-    VersionedStack<Position> stack;
+    VersionedStack stack;
     std::atomic<bool> active{true};
     std::atomic<int> bad{0};
     unsigned long long read_total[readers_count]{};

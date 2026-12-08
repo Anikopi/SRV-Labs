@@ -220,3 +220,5 @@ Tom | own=50 other=50 bag=1 grave=0
 Bob | own=50 other=50 bag=0 grave=1
 Result for 101: Bob=50, Tom=50, grave=1, total=101
 ---
+
+Exit code: 0

@@ -1,4 +1,6 @@
-$ build-msvc\Debug\factorial.exe
+$ factorial.exe
 Result: 10! = 3628800
 Attempts: 10000000
-Elapsed time: 0.093 sec
+Elapsed time: 0.08 sec
+
+Exit code: 0

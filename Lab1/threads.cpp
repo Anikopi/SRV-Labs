@@ -1,6 +1,6 @@
 #include <chrono>
 #include <iostream>
-#include <string>
+#include <functional>
 #include <thread>
 
 static unsigned long long calc_factorial(unsigned int limit) {
@@ -13,7 +13,8 @@ static unsigned long long calc_factorial(unsigned int limit) {
     return number;
 }
 
-static void work(int amount, unsigned int limit, unsigned long long& save) {
+static void work(int amount, unsigned long long& save) {
+    const volatile unsigned int limit = 10;
     volatile unsigned long long temp = 0;
     for (int n = 0; n < amount; ++n) {
         temp = calc_factorial(limit);
@@ -25,26 +26,27 @@ static double seconds_since(std::chrono::steady_clock::time_point begin) {
     return std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count();
 }
 
-int main(int argc, char** argv) {
-    const unsigned int limit = argc > 1 ? std::stoul(argv[1]) : 10;
+int main() {
     const int attempts = 10000000;
     unsigned long long answer1 = 0;
     unsigned long long answer2 = 0;
 
     std::cout << "One after another\n";
     auto begin = std::chrono::steady_clock::now();
-    work(attempts, limit, answer1);
-    work(attempts, limit, answer2);
+    work(attempts, answer1);
+    work(attempts, answer2);
+    const double sequential = seconds_since(begin);
     std::cout << "Answers: " << answer1 << ", " << answer2
-              << "\nSequential elapsed: " << seconds_since(begin) << " sec\n";
+              << "\nSequential elapsed: " << sequential << " sec\n";
 
     std::cout << "Two std::thread objects\n";
     begin = std::chrono::steady_clock::now();
-    std::thread first(work, attempts, limit, std::ref(answer1));
-    std::thread second(work, attempts, limit, std::ref(answer2));
+    std::thread first(work, attempts, std::ref(answer1));
+    std::thread second(work, attempts, std::ref(answer2));
     first.join();
     second.join();
+    const double parallel = seconds_since(begin);
     std::cout << "Answers: " << answer1 << ", " << answer2
-              << "\nParallel elapsed: " << seconds_since(begin) << " sec\n";
+              << "\nParallel elapsed: " << parallel << " sec\n";
     return 0;
 }
