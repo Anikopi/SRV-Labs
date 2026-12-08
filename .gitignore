@@ -11,6 +11,3 @@ Thumbs.db
 .DS_Store
 *.exe
 !screenshots/*.png
-
-# Локальное приложение к переписке
-/ai/current-request.txt
