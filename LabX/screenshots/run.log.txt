@@ -1,0 +1,11 @@
+$ main.exe
+Stress test: N=100, step=0.04, seed=5207, time=5 sec
+Published versions: 321
+Reader #1: 321 different versions, 25864265 checks
+Reader #2: 321 different versions, 25620929 checks
+Reader #3: 320 different versions, 25707702 checks
+Reader #4: 320 different versions, 25083423 checks
+Bad snapshots: 0
+Memory average/peak: 5087/5184 KB
+
+Exit code: 0

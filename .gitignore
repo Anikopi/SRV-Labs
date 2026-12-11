@@ -1,0 +1,13 @@
+build*/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.o
+Thumbs.db
+.DS_Store
+*.exe
+!screenshots/*.png

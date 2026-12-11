@@ -1,0 +1,9 @@
+$ threads.exe
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.048 sec
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.026 sec
+
+Exit code: 0

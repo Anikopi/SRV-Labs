@@ -1,0 +1,10 @@
+$ udp_server.exe
+UDP server started on port 54000
+Received: Hello UDP
+Received: Second UDP message
+Received: #exit
+UDP server stopped
+
+$ udp_client.exe
+UDP messaging, command #exit finishes work
+> > > 

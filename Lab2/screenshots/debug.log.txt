@@ -1,0 +1,26 @@
+Run 1
+$ main.exe
+Mutex is enabled
+thread 3 -> 0.175602183000
+thread 2 -> 0.177527014000
+thread 1 -> 0.175314726000
+
+Exit code: 0
+
+Run 2
+$ main.exe
+Mutex is enabled
+thread 1 -> 0.174537311000
+thread 3 -> 0.175018231000
+thread 2 -> 0.174291612000
+
+Exit code: 0
+
+Run 3
+$ main.exe
+Mutex is enabled
+thread 1 -> 0.181078044000
+thread 3 -> 0.177975077000
+thread 2 -> 0.179198675000
+
+Exit code: 0

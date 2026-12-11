@@ -1,0 +1,8 @@
+sandbox_mode = "read-only"
+approval_policy = "never"
+web_search = "disabled"
+
+[features]
+apps = false
+plugins = false
+prefer_mxc = true
