@@ -1,12 +1,12 @@
-ЛРX. Сборка для обоих запусков из таблицы отчёта.
-Windows 11, Release, Ninja, GCC 16.2.0 (MinGW-w64), CMake 4.4.4.
-run.log.txt — первый запуск. run_fixed.log.txt — второй запуск того же main.exe с теми же параметрами.
-N = 100, h = 0,04, seed = 5207, четыре читателя, длительность около 5 с.
-Команды повторной сборки и запуска из корня репозитория:
+ЛРX. Оба журнала получены 12.12.2026 из одной сборки Release.
+Windows 11, Ninja, GCC 16.2.0 (MinGW-w64), CMake 4.4.4.
+run.log.txt — первый запуск. run_repeat.log.txt — повторный запуск того же main.exe.
+Параметры обоих запусков: N = 100, h = 0,04, seed = 5207, четыре читателя, 5 с.
+Команды сборки и запуска из корня репозитория:
 cmake -S LabX -B LabX/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build LabX/build
-./LabX/build/main.exe
-SHA-256 исходника и файла сборки:
-main.cpp: 637f70efc17a9875a2dc28d3c9f10e225167859a7a222452797d3738d07e3787
-CMakeLists.txt: 5f0fe5654f717bc6206a94f70db9cab45b3046ef82654e5748b23c85ef62346e
-SHA-256 сохранённого main.exe: aef98fff0a965a135e6f191ff0793e065ca2964901e2d42fc57ae2480eb9a783
+.\LabX\build\main.exe
+SHA-256 файлов на момент обоих запусков:
+main.cpp: 88B2796079837B732A516D28976A819B9143F4C572588BE50EB50091F0B2E978
+CMakeLists.txt: 7EC63B1FD67E3CA6785EAAFC983F165998914DDE35F195A6CF971B9FA1DD7D2D
+main.exe: 5A69DF3427DE196FC63047FFA440A71BEB0653B4475419A8C742C49EA77911A8

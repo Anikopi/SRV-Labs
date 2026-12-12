@@ -1,6 +1,7 @@
 #include <atomic>
 #include <cmath>
 #include <iostream>
+#include <memory>
 #include <random>
 #include <thread>
 #include <vector>
@@ -25,34 +26,29 @@ struct StackVersion {
 class VersionedStack {
     StackVersion initial{nullptr, 0};
     std::atomic<StackVersion*> current{&initial};
-    std::vector<StackNode*> retired;
-    std::vector<StackVersion*> history;
+    std::vector<std::unique_ptr<StackNode>> nodes;
+    std::vector<std::unique_ptr<StackVersion>> history;
 public:
     void change(const std::vector<Position>& fresh, int pops) {
         StackVersion* old = current.load(std::memory_order_relaxed);
         StackNode* base = old->top;
         while (pops-- > 0 && base != nullptr) {
-            retired.push_back(base);
             base = base->next;
         }
         const unsigned long long version = old->number + 1;
         for (const auto& item : fresh) {
-            base = new StackNode{item, base};
+            nodes.push_back(std::make_unique<StackNode>(StackNode{item, base}));
+            base = nodes.back().get();
         }
-        StackVersion* next = new StackVersion{base, version};
-        history.push_back(next);
-        current.store(next, std::memory_order_release);
+        history.push_back(std::make_unique<StackVersion>(StackVersion{base, version}));
+        current.store(history.back().get(), std::memory_order_release);
     }
     const StackVersion* read() const { return current.load(std::memory_order_acquire); }
     unsigned long long versions() const { return current.load(std::memory_order_acquire)->number; }
     void destroy_all() {
-        StackNode* p = current.load()->top;
-        while (p) { StackNode* n = p->next; delete p; p = n; }
-        for (StackNode* n : retired) delete n;
-        for (StackVersion* v : history) delete v;
-        retired.clear();
+        current.store(&initial, std::memory_order_relaxed);
         history.clear();
-        current.store(&initial);
+        nodes.clear();
     }
 };
 
