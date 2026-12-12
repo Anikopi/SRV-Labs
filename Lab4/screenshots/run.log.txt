@@ -1,3 +1,4 @@
+Run 1
 $ main.exe
 Test 1: portion=3001, production=1
 Кука уволили
@@ -11,8 +12,42 @@ Plates: 3000 3000 3000
 
 Test 3: portion=3, production=3
 Кук уволился сам!
-Ate: 951 951 951
+Ate: 990 990 990
+Plates: 3003 3003 3003
+Exit code: 0
+
+Run 2
+$ main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
 Plates: 3000 3000 3000
 
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 990 993 993
+Plates: 3003 3000 3000
+Exit code: 0
 
+Run 3
+$ main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 990 993 993
+Plates: 3003 3000 3000
 Exit code: 0

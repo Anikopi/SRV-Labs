@@ -1,0 +1,25 @@
+Проверка ЛР4, 12 декабря 2026 года.
+Windows, CMake 4.4.4, Ninja, GCC 16.2.0 (MinGW-w64).
+Три исхода проверены для пар (gluttony, efficiency_factor): (3001, 1), (10100, 10100), (3, 3).
+Каждая сборка запущена трижды; проверены причины остановки, остатки на тарелках и суммарно съеденное.
+Все 6 запусков завершились с кодом 0 без зависания.
+При срабатывании таймера внутри раунда одна дополнительная раздача может остаться несъеденной.
+
+SHA-256 исходных файлов:
+ec59a5a371ff13d977b7686513edff6d59f7311fd5762e4997cea5bbc57734a2  main.cpp
+5760ebc7324b5588868b9ec0f6c6d9bc8673b4f4a20caf25c521bf027a3c73da  CMakeLists.txt
+
+Команды сборки из корня репозитория:
+cmake -S Lab4 -B Lab4/build-review-Debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build Lab4/build-review-Debug
+Debug main.exe SHA-256: e8a8141418f6cb9572261ee6c783efa40c5d87faabb52df9302c787111cb1b3a
+Журнал: run_debug.log.txt
+Длительности запусков, секунды: 5.079, 5.094, 5.078
+cmake -S Lab4 -B Lab4/build-review-Release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build Lab4/build-review-Release
+Release main.exe SHA-256: 4c491eb1b935b0cd3bcb37fff590a0cc87d2cc9c8f393b13d0f804a0dc2ad9f6
+Журнал: run.log.txt
+Длительности запусков, секунды: 5.187, 5.171, 5.156
+
+run.png показывает вывод первого запуска Release из run.log.txt.
+Каждый журнал содержит три полных запуска и коды завершения.
