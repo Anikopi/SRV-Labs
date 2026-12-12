@@ -5,12 +5,12 @@
 #include <thread>
 
 std::mutex bag_mutex;
-int coins;
-int Bob_coins;
-int Tom_coins;
-int grave_coins;
-int start_amount;
-int turn;
+int coins = 101;
+int Bob_coins = 0;
+int Tom_coins = 0;
+int grave_coins = 0;
+int start_amount = 101;
+int turn = 0;
 
 void coin_sharing(const std::string& name, int& pocket, int& friend_pocket, int id) {
     for (;;) {

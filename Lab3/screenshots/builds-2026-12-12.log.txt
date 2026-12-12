@@ -1,0 +1,22 @@
+Проверка ЛР3, 12 декабря 2026 года.
+Среда: Windows, CMake 4.4.4, Ninja, GCC 16.2.0 (MinGW-w64).
+Наборы монет: 0, 1, 2, 5, 100, 101.
+Каждая сборка запущена три раза, все запуски завершились с кодом 0.
+Проверены число ходов, очередность, остаток, карманы и сохранение суммы после каждого набора.
+
+SHA-256 исходных файлов:
+89dfec35135c5220b114ce220b32b327d71dc2c7547cd22e6385f730a58764a4  main.cpp
+5bbc8de9a2835d2f9be3aea37a698640db8f9b17d9a09e418522457a4a5d39a3  CMakeLists.txt
+
+Команды сборки из корня репозитория:
+cmake -S Lab3 -B Lab3/build-review-Debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build Lab3/build-review-Debug
+Debug main.exe SHA-256: c6d2dce9b8241c598897af4d541c5ab9bc1963e1b8abef578e5caa3953ec0883
+Журнал: run_debug.log.txt
+cmake -S Lab3 -B Lab3/build-review-Release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build Lab3/build-review-Release
+Release main.exe SHA-256: 42e3d6fdfbf87a58f0cdeb6d270c5c4ddabf594ba6abd136815985f2612351cb
+Журнал: run.log.txt
+
+run.png показывает только шесть итоговых строк первого запуска Release из run.log.txt.
+В run.log.txt и run_debug.log.txt сохранены все шаги каждого запуска.
