@@ -1,7 +1,7 @@
 #include <coroutine>
 #include <iomanip>
 #include <iostream>
-#include <string>
+#include <string_view>
 #include <windows.h>
 
 class Coro {
@@ -39,20 +39,24 @@ Coro progress_work(int steps) {
     co_return;
 }
 
-void draw_bar(int stage, int steps) {
-    const std::string letters = "STEFANIA";
-    const int length = 42;
+void draw_bar(int stage, int steps, std::string_view name) {
+    const int length = static_cast<int>(name.length()) * 5;
     const int done = stage * length / steps;
     std::cout << '\r' << '[';
     for (int i = 0; i < length; ++i) {
-        if (i < done) std::cout << letters[i % letters.length()];
+        if (i < done) std::cout << name[i % name.length()];
         else std::cout << ' ';
     }
     std::cout << "] " << std::setw(5) << std::fixed << std::setprecision(1)
               << (100.0 * stage / steps) << '%' << std::flush;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    const std::string_view name = argc > 1 ? argv[1] : "STEFANIA";
+    if (name.empty()) {
+        std::cerr << "Name must not be empty.\n";
+        return 1;
+    }
     auto number_example = [](int number) -> Coro {
         std::cout << "Number from coroutine: " << number << std::endl;
         co_return;
@@ -64,7 +68,7 @@ int main() {
     while (!task.finished()) {
         task.next();
         if (task.finished()) break;
-        draw_bar(task.current(), steps);
+        draw_bar(task.current(), steps, name);
     }
     std::cout << "\nCompleted!" << std::endl;
 }

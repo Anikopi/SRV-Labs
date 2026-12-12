@@ -1,6 +1,38 @@
 $ main.exe
 Number from coroutine: 5207
-[S                                         ]   3.1%[ST                                        ]   6.2%[STE                                       ]   9.4%[STEFA                                     ]  12.5%[STEFAN                                    ]  15.6%[STEFANI                                   ]  18.8%[STEFANIAS                                 ]  21.9%[STEFANIAST                                ]  25.0%[STEFANIASTE                               ]  28.1%[STEFANIASTEFA                             ]  31.2%[STEFANIASTEFAN                            ]  34.4%[STEFANIASTEFANI                           ]  37.5%[STEFANIASTEFANIAS                         ]  40.6%[STEFANIASTEFANIAST                        ]  43.8%[STEFANIASTEFANIASTE                       ]  46.9%[STEFANIASTEFANIASTEFA                     ]  50.0%[STEFANIASTEFANIASTEFAN                    ]  53.1%[STEFANIASTEFANIASTEFANI                   ]  56.2%[STEFANIASTEFANIASTEFANIA                  ]  59.4%[STEFANIASTEFANIASTEFANIAST                ]  62.5%[STEFANIASTEFANIASTEFANIASTE               ]  65.6%[STEFANIASTEFANIASTEFANIASTEF              ]  68.8%[STEFANIASTEFANIASTEFANIASTEFAN            ]  71.9%[STEFANIASTEFANIASTEFANIASTEFANI           ]  75.0%[STEFANIASTEFANIASTEFANIASTEFANIA          ]  78.1%[STEFANIASTEFANIASTEFANIASTEFANIAST        ]  81.2%[STEFANIASTEFANIASTEFANIASTEFANIASTE       ]  84.4%[STEFANIASTEFANIASTEFANIASTEFANIASTEF      ]  87.5%[STEFANIASTEFANIASTEFANIASTEFANIASTEFAN    ]  90.6%[STEFANIASTEFANIASTEFANIASTEFANIASTEFANI   ]  93.8%[STEFANIASTEFANIASTEFANIASTEFANIASTEFANIA  ]  96.9%[STEFANIASTEFANIASTEFANIASTEFANIASTEFANIAST] 100.0%
+
+[S                                       ]   3.1%
+[ST                                      ]   6.2%
+[STE                                     ]   9.4%
+[STEFA                                   ]  12.5%
+[STEFAN                                  ]  15.6%
+[STEFANI                                 ]  18.8%
+[STEFANIA                                ]  21.9%
+[STEFANIAST                              ]  25.0%
+[STEFANIASTE                             ]  28.1%
+[STEFANIASTEF                            ]  31.2%
+[STEFANIASTEFA                           ]  34.4%
+[STEFANIASTEFANI                         ]  37.5%
+[STEFANIASTEFANIA                        ]  40.6%
+[STEFANIASTEFANIAS                       ]  43.8%
+[STEFANIASTEFANIAST                      ]  46.9%
+[STEFANIASTEFANIASTEF                    ]  50.0%
+[STEFANIASTEFANIASTEFA                   ]  53.1%
+[STEFANIASTEFANIASTEFAN                  ]  56.2%
+[STEFANIASTEFANIASTEFANI                 ]  59.4%
+[STEFANIASTEFANIASTEFANIAS               ]  62.5%
+[STEFANIASTEFANIASTEFANIAST              ]  65.6%
+[STEFANIASTEFANIASTEFANIASTE             ]  68.8%
+[STEFANIASTEFANIASTEFANIASTEF            ]  71.9%
+[STEFANIASTEFANIASTEFANIASTEFAN          ]  75.0%
+[STEFANIASTEFANIASTEFANIASTEFANI         ]  78.1%
+[STEFANIASTEFANIASTEFANIASTEFANIA        ]  81.2%
+[STEFANIASTEFANIASTEFANIASTEFANIAS       ]  84.4%
+[STEFANIASTEFANIASTEFANIASTEFANIASTE     ]  87.5%
+[STEFANIASTEFANIASTEFANIASTEFANIASTEF    ]  90.6%
+[STEFANIASTEFANIASTEFANIASTEFANIASTEFA   ]  93.8%
+[STEFANIASTEFANIASTEFANIASTEFANIASTEFAN  ]  96.9%
+[STEFANIASTEFANIASTEFANIASTEFANIASTEFANIA] 100.0%
 Completed!
 
 Exit code: 0
