@@ -1,5 +1,6 @@
 #include <algorithm>
-#include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <semaphore>
 #include <iostream>
 #include <mutex>
@@ -18,6 +19,7 @@ public:
 
 struct TableState {
     SemaphoreMutex access;
+    std::condition_variable_any changed;
     int plates[3]{3000, 3000, 3000};
     int total_eaten[3]{0, 0, 0};
     bool is_eating[3]{true, true, true};
@@ -25,22 +27,22 @@ struct TableState {
     int answers = 0;
     bool food_ready = false;
     bool has_turn[3]{false, false, false};
-    std::atomic<bool> finish{false};
+    bool finish = false;
     const char* reason = "";
 };
 
 static void eater(TableState& state, int index, int portion) {
     for (;;) {
         std::unique_lock<SemaphoreMutex> lock(state.access);
+        state.changed.wait(lock, [&] {
+            return state.finish || !state.is_eating[index] ||
+                   (state.food_ready && state.has_turn[index]);
+        });
         if (state.finish || !state.is_eating[index]) break;
-        if (!state.food_ready || !state.has_turn[index]) {
-            lock.unlock();
-            std::this_thread::yield();
-            continue;
-        }
         if (state.plates[index] <= 0) {
             state.finish = true;
             state.reason = "Кука уволили";
+            state.changed.notify_all();
             break;
         }
         int current = std::min(portion, state.plates[index]);
@@ -55,33 +57,35 @@ static void eater(TableState& state, int index, int portion) {
         if (state.plates[index] == 0) {
             state.finish = true;
             state.reason = "Кука уволили";
+            state.changed.notify_all();
             break;
         }
         if (state.eaters_left == 0) {
             state.finish = true;
             state.reason = "Кук не получил зарплату.";
+            state.changed.notify_all();
             break;
         }
         if (state.answers == 0) {
             state.food_ready = false;
+            state.changed.notify_all();
         }
     }
 }
 
 static void cook(TableState& state, int production) {
-    while (!state.finish) {
-        {
-            std::lock_guard<SemaphoreMutex> lock(state.access);
-            if (state.finish) return;
-            if (!state.food_ready && state.eaters_left > 0) {
-                for (int i = 0; i < 3; ++i) {
-                    state.plates[i] += production;
-                    if (state.is_eating[i]) state.has_turn[i] = true;
-                }
-                state.answers = state.eaters_left;
-                state.food_ready = true;
-            }
+    for (;;) {
+        std::unique_lock<SemaphoreMutex> lock(state.access);
+        state.changed.wait(lock, [&] { return state.finish || !state.food_ready; });
+        if (state.finish) return;
+        for (int i = 0; i < 3; ++i) {
+            state.plates[i] += production;
+            if (state.is_eating[i]) state.has_turn[i] = true;
         }
+        state.answers = state.eaters_left;
+        state.food_ready = true;
+        lock.unlock();
+        state.changed.notify_all();
         Sleep(10);
     }
 }
@@ -92,14 +96,15 @@ static void experiment(int portion, int production, int number) {
     std::thread kitchen(cook, std::ref(state), production);
     std::thread people[3];
     for (int i = 0; i < 3; ++i) people[i] = std::thread(eater, std::ref(state), i, portion);
-    Sleep(5000);
     {
-        std::lock_guard<SemaphoreMutex> lock(state.access);
+        std::unique_lock<SemaphoreMutex> lock(state.access);
+        state.changed.wait_for(lock, std::chrono::seconds(5), [&] { return state.finish; });
         if (!state.finish) {
             state.finish = true;
             state.reason = "Кук уволился сам!";
         }
     }
+    state.changed.notify_all();
     kitchen.join();
     for (auto& person : people) person.join();
     std::cout << state.reason << "\nAte:";

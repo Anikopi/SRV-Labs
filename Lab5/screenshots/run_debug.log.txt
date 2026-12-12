@@ -1,0 +1,53 @@
+Lab5 Debug — actual program output; three runs.
+
+RUN 1 (exit 0)
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 975 975 975
+Plates: 3003 3003 3003
+
+
+RUN 2 (exit 0)
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 954 954 954
+Plates: 3003 3003 3003
+
+
+RUN 3 (exit 0)
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 939 942 942
+Plates: 3003 3000 3000
+
+\n
