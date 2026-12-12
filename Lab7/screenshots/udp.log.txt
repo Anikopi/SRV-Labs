@@ -4,7 +4,8 @@ Received: Hello UDP
 Received: Second UDP message
 Received: #exit
 UDP server stopped
+Exit code: 0
 
 $ udp_client.exe
 UDP messaging, command #exit finishes work
-> > > 
+> > > Exit code: 0

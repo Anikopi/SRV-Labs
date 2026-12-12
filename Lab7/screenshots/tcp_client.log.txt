@@ -1,0 +1,5 @@
+$ tcp_client.exe
+Connected by TCP. Command: #exit
+> Echo: Hello TCP
+> Echo: Second message
+> Exit code: 0

@@ -1,0 +1,8 @@
+$ tcp_server.exe
+TCP server started on port 54001
+Client connected
+Message: Hello TCP
+Message: Second message
+Message: #exit
+TCP server stopped
+Exit code: 0

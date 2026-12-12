@@ -1,11 +1,14 @@
 #include "tcp_message.h"
 
 #include <ws2tcpip.h>
-#pragma comment(lib, "ws2_32.lib")
 
 int main() {
     WSADATA data;
-    if (WSAStartup(MAKEWORD(2, 2), &data) != 0) return 1;
+    const int startup = WSAStartup(MAKEWORD(2, 2), &data);
+    if (startup != 0) {
+        std::cerr << "WSAStartup failed, code " << startup << '\n';
+        return 1;
+    }
     SOCKET listening = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (listening == INVALID_SOCKET) {
         std::cerr << "socket failed, code " << WSAGetLastError() << '\n';

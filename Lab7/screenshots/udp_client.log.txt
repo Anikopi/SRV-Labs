@@ -1,0 +1,3 @@
+$ udp_client.exe
+UDP messaging, command #exit finishes work
+> > > Exit code: 0

@@ -2,16 +2,29 @@
 #include <string>
 #include <winsock2.h>
 #include <ws2tcpip.h>
-#pragma comment(lib, "ws2_32.lib")
 
 int main() {
     WSADATA data;
-    if (WSAStartup(MAKEWORD(2, 2), &data) != 0) return 1;
+    const int startup = WSAStartup(MAKEWORD(2, 2), &data);
+    if (startup != 0) {
+        std::cerr << "WSAStartup failed, code " << startup << '\n';
+        return 1;
+    }
     SOCKET sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+    if (sock == INVALID_SOCKET) {
+        std::cerr << "socket failed, code " << WSAGetLastError() << '\n';
+        WSACleanup();
+        return 1;
+    }
     sockaddr_in server{};
     server.sin_family = AF_INET;
     server.sin_port = htons(54000);
-    inet_pton(AF_INET, "127.0.0.1", &server.sin_addr);
+    if (inet_pton(AF_INET, "127.0.0.1", &server.sin_addr) != 1) {
+        std::cerr << "Invalid server address\n";
+        closesocket(sock);
+        WSACleanup();
+        return 1;
+    }
     std::string message;
     const std::size_t max_message = 2048;
     std::cout << "UDP messaging, command #exit finishes work\n";
