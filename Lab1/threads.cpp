@@ -1,61 +1,48 @@
-#include <ctime>
+#include "factorial_value.h"
+
+#include <time.h>
 #include <iostream>
 #include <functional>
-#include <string_view>
 #include <thread>
 
-static unsigned long long calc_factorial(unsigned int limit) {
-    unsigned long long number = 1;
-    unsigned int n = 2;
-    while (n <= limit) {
-        number *= n;
-        ++n;
-    }
-    return number;
-}
-
 static void work(int amount, unsigned long long& save) {
-    const volatile unsigned int limit = 10;
-    volatile unsigned long long temp = 0;
+    const unsigned int limit = 10;
+    unsigned long long temp = 0;
     for (int n = 0; n < amount; ++n) {
         temp = calc_factorial(limit);
     }
     save = temp;
 }
 
-static double seconds_since(std::clock_t begin) {
-    return static_cast<double>(std::clock() - begin) / CLOCKS_PER_SEC;
-}
-
-int main(int argc, char* argv[]) {
-    const std::string_view mode = argc > 1 ? argv[1] : "";
-    if (argc > 2 || (argc == 2 && mode != "--sequential" && mode != "--parallel")) {
-        std::cerr << "Usage: threads [--sequential | --parallel]\n";
-        return 1;
-    }
+int main() {
+    int mode = 0;
+    std::cout << "0 - both, 1 - sequential, 2 - parallel\n";
+    std::cin >> std::ws;
+    if (!std::cin.eof() && !(std::cin >> mode)) return 1;
+    if (mode < 0 || mode > 2) return 1;
 
     const int attempts = 10000000;
     unsigned long long answer1 = 0;
     unsigned long long answer2 = 0;
 
-    if (mode != "--parallel") {
+    if (mode != 2) {
         std::cout << "One after another\n";
-        const std::clock_t begin = std::clock();
+        const clock_t begin = clock();
         work(attempts, answer1);
         work(attempts, answer2);
-        const double sequential = seconds_since(begin);
+        const double sequential = double(clock() - begin) / CLOCKS_PER_SEC;
         std::cout << "Answers: " << answer1 << ", " << answer2
                   << "\nSequential elapsed: " << sequential << " sec\n";
     }
 
-    if (mode != "--sequential") {
+    if (mode != 1) {
         std::cout << "Two std::thread objects\n";
-        const std::clock_t begin = std::clock();
+        const clock_t begin = clock();
         std::thread first(work, attempts, std::ref(answer1));
         std::thread second(work, attempts, std::ref(answer2));
         first.join();
         second.join();
-        const double parallel = seconds_since(begin);
+        const double parallel = double(clock() - begin) / CLOCKS_PER_SEC;
         std::cout << "Answers: " << answer1 << ", " << answer2
                   << "\nParallel elapsed: " << parallel << " sec\n";
     }

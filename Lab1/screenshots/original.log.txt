@@ -1,17 +1,16 @@
-Debug
-$ build-debug\original.exe
-4
-3
-2
-1
-0
+Обратный вывод строки. Сборка GCC (MinGW-w64).
+Debug / original.exe
+Output on five lines: 4 3 2 1 0
 Exit code: 3
 
-Release
-$ build\original.exe
-4
-3
-2
-1
-0
-Exit code: 3221225477 (0xC0000005, access violation)
+Debug / original_fixed.exe
+Output on five lines: 4 3 2 1 0
+Exit code: 0
+
+Release / original.exe
+Output on five lines: 4 3 2 1 0
+Exit code: 3221225477 (0xc0000005)
+
+Release / original_fixed.exe
+Output on five lines: 4 3 2 1 0
+Exit code: 0

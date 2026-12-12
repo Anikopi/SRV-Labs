@@ -1,9 +1,10 @@
-$ threads.exe
+Debug / GCC (MinGW-w64)
+$ threads.exe [stdin: 0]
+0 - both, 1 - sequential, 2 - parallel
 One after another
 Answers: 3628800, 3628800
-Sequential elapsed: 0.232 sec
+Sequential elapsed: 0.19 sec
 Two std::thread objects
 Answers: 3628800, 3628800
-Parallel elapsed: 0.105 sec
-
+Parallel elapsed: 0.128 sec
 Exit code: 0

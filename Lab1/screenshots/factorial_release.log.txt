@@ -1,6 +1,6 @@
+Release / Visual Studio 2022 Build Tools (MSVC)
 $ factorial.exe
 Result: 10! = 3628800
 Attempts: 10000000
-Elapsed time: 0.023 sec
-
+Elapsed time: 0.03 sec
 Exit code: 0

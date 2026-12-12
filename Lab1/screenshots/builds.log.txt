@@ -1,0 +1,12 @@
+ЛР1, замеры п. 1.3. Сборка CMake 4.4.4, Ninja и GCC 16.2.0 (MinGW-w64).
+В обеих сборках threads.exe импортирует clock из msvcrt.dll. В Release проверено наличие вызова функции факториала внутри цикла.
+
+cmake -S Lab1 -B Lab1/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build Lab1/build-debug
+Для отдельного режима: введите 1 или 2 при запуске Lab1/build-debug/threads.exe.
+SHA-256 проверенного threads.exe: ab15c06df59c93f76c4acb9419a4171695646c76272f14eb9d5fe558e25a88ae
+
+cmake -S Lab1 -B Lab1/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build Lab1/build-release
+Для отдельного режима: введите 1 или 2 при запуске Lab1/build-release/threads.exe.
+SHA-256 проверенного threads.exe: 142504ccbde5c231daad872b24e78b274011dbd114288a911166337c93324f93
