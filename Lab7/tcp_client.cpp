@@ -50,7 +50,10 @@ int main() {
         std::string echo;
         const ReceiveResult received = receive_message(sock, echo, saved);
         if (received != ReceiveResult::message) {
-            if (received == ReceiveResult::error) exit_code = 1;
+            if (received == ReceiveResult::closed) {
+                std::cerr << "Connection closed before the echo\n";
+            }
+            exit_code = 1;
             break;
         }
         std::cout << "Echo: " << echo << '\n';
