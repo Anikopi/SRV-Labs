@@ -1,17 +1,22 @@
-Debug, run 1
-$ main.exe --no-mutex
-Mutex is disabled
-thread 1 -> thread 2thread 3 ->  -> 0.1799808350000.176975044000
+Run 1
+$ no_mutex.exe
+t1t3: : t2: 0.1712330.172706
 
-0.180078606000
-
+0.173602
 Exit code: 0
+Elapsed (external): 1.117 s
 
-Debug, run 2
-$ main.exe --no-mutex
-Mutex is disabled
-thread 1 -> 0.176517872000
-thread 3 -> 0.172747547000
-thread 2 -> 0.177494882000
-
+Run 2
+$ no_mutex.exe
+t1t2t3: : : 0.172288
+0.171259
+0.172472
 Exit code: 0
+Elapsed (external): 1.035 s
+
+Run 3
+$ no_mutex.exe
+t1: t3: t2: 0.163178
+0.1621610.161477
+Exit code: 0
+Elapsed (external): 1.025 s

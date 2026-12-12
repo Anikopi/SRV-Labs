@@ -1,26 +1,23 @@
 Run 1
 $ main.exe
-Mutex is enabled
-thread 3 -> 0.175602183000
-thread 2 -> 0.177527014000
-thread 1 -> 0.175314726000
-
+t2: 0.163499
+t1: 0.168808
+t3: 0.162436
 Exit code: 0
+Elapsed (external): 1.122 s
 
 Run 2
 $ main.exe
-Mutex is enabled
-thread 1 -> 0.174537311000
-thread 3 -> 0.175018231000
-thread 2 -> 0.174291612000
-
+t3: 0.16168
+t1: 0.168663
+t2: 0.164811
 Exit code: 0
+Elapsed (external): 1.021 s
 
 Run 3
 $ main.exe
-Mutex is enabled
-thread 1 -> 0.181078044000
-thread 3 -> 0.177975077000
-thread 2 -> 0.179198675000
-
+t3: 0.160812
+t1: 0.16271
+t2: 0.16524
 Exit code: 0
+Elapsed (external): 1.021 s

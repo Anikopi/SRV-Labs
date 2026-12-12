@@ -1,36 +1,28 @@
 #include <ctime>
-#include <iomanip>
 #include <iostream>
 #include <mutex>
-#include <string_view>
+#include <string>
 #include <thread>
 
-std::mutex output_mutex;
+std::mutex m;
 
-void count_for_second(const char* tag, bool lock_output) {
-    const long double addition = 1e-9L;
-    long double counter = 0.0L;
+void Func(std::string name) {
+    long double i = 0;
     const std::clock_t start = std::clock();
     do {
-        counter += addition;
+        i += 1e-9L;
     } while (std::clock() - start < CLOCKS_PER_SEC);
 
-    if (lock_output) {
-        std::lock_guard<std::mutex> guard(output_mutex);
-        std::cout << tag << " -> " << counter << '\n';
-    } else {
-        std::cout << tag << " -> " << counter << '\n';
-    }
+    m.lock();
+    std::cout << name << ": " << i << std::endl;
+    m.unlock();
 }
 
-int main(int argc, char* argv[]) {
-    const bool use_mutex = !(argc > 1 && std::string_view(argv[1]) == "--no-mutex");
-    std::cout << std::fixed << std::setprecision(12);
-    std::cout << (use_mutex ? "Mutex is enabled" : "Mutex is disabled") << '\n';
-    std::thread t1(count_for_second, "thread 1", use_mutex);
-    std::thread t2(count_for_second, "thread 2", use_mutex);
-    std::thread t3(count_for_second, "thread 3", use_mutex);
-    t1.join();
-    t2.join();
-    t3.join();
+int main() {
+    std::thread thread1(Func, "t1");
+    std::thread thread2(Func, "t2");
+    std::thread thread3(Func, "t3");
+    thread1.join();
+    thread2.join();
+    thread3.join();
 }

@@ -1,0 +1,29 @@
+Проверка ЛР2, 12 декабря 2026 года.
+Среда: Windows, CMake 4.4.4, Ninja, GCC 16.2.0 (MinGW-w64).
+В каждой конфигурации оба варианта запущены по три раза.
+main.cpp: глобальный m и блокировка вывода.
+no_mutex.cpp: переменная m и блокировка отсутствуют.
+
+SHA-256 исходных файлов:
+d62596b19a700bd9a3eae2a20b2142effa9f7fcfd21a323d89461c666fa11d02  main.cpp
+1aeaadb09fe048d54facf821c13474761adbfa4b751f926596ced1e6e0d477a3  no_mutex.cpp
+ec9173a2f236077cdefe417895eef4dcce9276ee6267c5987e263111319836e3  CMakeLists.txt
+
+Сборка из корня репозитория:
+cmake -S Lab2 -B Lab2/build-review-Debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build Lab2/build-review-Debug
+cmake -S Lab2 -B Lab2/build-review-Release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build Lab2/build-review-Release
+
+Исполняемые файлы и журналы:
+Debug main.exe SHA-256: 0587928e062973b83242a92bb842d05b8dac45b24717904c10672a5550c4fe4e
+  debug.log.txt: три запуска, код завершения 0.
+Debug no_mutex.exe SHA-256: 8bf0fc0ab84c2fc146968d5e6175e4fc4d7afdf492278b927515ec73c3fb7260
+  no_mutex.log.txt: три запуска, код завершения 0.
+Release main.exe SHA-256: f2919d390b3a9e7c30a88140d505d3000a07120a9033b0156518467a6bdeb4b5
+  release.log.txt: три запуска, код завершения 0.
+Release no_mutex.exe SHA-256: 0b3137ed220ab4e7064b9ca9c18ecccd4cd8e6013b2f2524cee4cdd460d7053f
+  no_mutex_release.log.txt: три запуска, код завершения 0.
+
+В проверенном main.exe Release вызов clock импортируется из msvcrt.dll.
+Текстовые журналы содержат фактический вывод. PNG показывают те же запуски.

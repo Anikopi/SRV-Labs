@@ -63,6 +63,8 @@ cmake --build Lab1/build-msvc --config Release
 .\Lab1\build-msvc\Release\factorial.exe
 ```
 
+Во второй работе после сборки `Lab2` запускаются два варианта: `main.exe` с мьютексом и `no_mutex.exe` без переменной `m`.
+
 Для седьмой работы после сборки в `Lab7/build` появятся `udp_server`, `udp_client`, `tcp_server` и `tcp_client`. Сначала запускается сервер, затем клиент в другом терминале.
 
 ### ЛРX

@@ -1,7 +1,0 @@
-$ main.exe --no-mutex
-Mutex is disabled
-thread 1 -> 0.176517872000
-thread 3 -> 0.172747547000
-thread 2 -> 0.177494882000
-
-Exit code: 0
