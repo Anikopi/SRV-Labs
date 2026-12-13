@@ -1,0 +1,21 @@
+ЛР 4. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
+Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
+Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
+
+run.png | Release | GCC 16.2.0
+2026-12-13T20:17:26+03:00 | main.exe | exit=0 (0x00000000)
+>main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 963 963 963
+Plates: 3003 3003 3003

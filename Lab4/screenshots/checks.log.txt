@@ -1,0 +1,106 @@
+Lab 4 | additional runs | Windows 11 | GCC 16.2.0 | see build-check.log.txt
+External durations measured with perf_counter from process creation through exit.
+
+2026-12-13T20:18:29+03:00 | Debug | main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 966 966 966
+Plates: 3000 3000 3000
+Exit code: 0 | Elapsed (external): 5.169884 s
+
+2026-12-13T20:18:34+03:00 | Debug | main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 963 963 963
+Plates: 3003 3003 3003
+Exit code: 0 | Elapsed (external): 5.080517 s
+
+2026-12-13T20:18:39+03:00 | Debug | main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 960 960 960
+Plates: 3003 3003 3003
+Exit code: 0 | Elapsed (external): 5.078950 s
+PASS | 3 runs x 3 outcomes, all plate balances
+
+2026-12-13T20:18:44+03:00 | Release | main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 966 963 966
+Plates: 3000 3003 3000
+Exit code: 0 | Elapsed (external): 5.083001 s
+
+2026-12-13T20:18:49+03:00 | Release | main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 963 963 963
+Plates: 3003 3003 3003
+Exit code: 0 | Elapsed (external): 5.079541 s
+
+2026-12-13T20:18:54+03:00 | Release | main.exe
+Test 1: portion=3001, production=1
+Кука уволили
+Ate: 3001 0 0
+Plates: 0 3001 3001
+
+Test 2: portion=10100, production=10100
+Кук не получил зарплату.
+Ate: 10100 10100 10100
+Plates: 3000 3000 3000
+
+Test 3: portion=3, production=3
+Кук уволился сам!
+Ate: 963 963 963
+Plates: 3003 3003 3003
+Exit code: 0 | Elapsed (external): 5.082470 s
+PASS | 3 runs x 3 outcomes, all plate balances

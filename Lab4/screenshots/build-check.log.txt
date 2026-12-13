@@ -1,0 +1,22 @@
+2026-12-13T20:16:13+03:00
+Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
+Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
+5760ebc7324b5588868b9ec0f6c6d9bc8673b4f4a20caf25c521bf027a3c73da  CMakeLists.txt
+ec59a5a371ff13d977b7686513edff6d59f7311fd5762e4997cea5bbc57734a2  main.cpp
+$ cmake -S Lab4 -B Lab4/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+Exit code: 0
+$ cmake --build Lab4/build-debug -j 4
+Exit code: 0
+7498f80379731e808afa2ae379b986129ed3faee02e6e13227e8cdb4ebda783f  Debug/main.exe
+$ cmake -S Lab4 -B Lab4/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+Exit code: 0
+$ cmake --build Lab4/build-release -j 4
+Exit code: 0
+4c491eb1b935b0cd3bcb37fff590a0cc87d2cc9c8f393b13d0f804a0dc2ad9f6  Release/main.exe
+
+$ g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only Lab4/main.cpp
+Exit code: 0
+
+Normalized SHA-256 (Git LF) for files checked out with CRLF. Original hashes above use disk bytes.
+d5f2a1fc5e578885979aec0a2cbb0faa6cd6acef8c7f07fa1ed27f54cdcaf6b4  CMakeLists.txt
+9d6293901b9a954fcf1200f66edd415a7359b8b508091b77e5c44f63975c4787  main.cpp
