@@ -1,0 +1,26 @@
+2026-12-13T20:16:02+03:00
+Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
+Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
+ec9173a2f236077cdefe417895eef4dcce9276ee6267c5987e263111319836e3  CMakeLists.txt
+d62596b19a700bd9a3eae2a20b2142effa9f7fcfd21a323d89461c666fa11d02  main.cpp
+1aeaadb09fe048d54facf821c13474761adbfa4b751f926596ced1e6e0d477a3  no_mutex.cpp
+$ cmake -S Lab2 -B Lab2/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+Exit code: 0
+$ cmake --build Lab2/build-debug -j 4
+Exit code: 0
+37266dc2d33f04f9823291c604a85edf3642a19681fbe0af8950a4df42588d1d  Debug/main.exe
+dde77c4f6cb6c30d1edb24976df1629f9cf693c824f7ee7e92da0718fd661365  Debug/no_mutex.exe
+$ cmake -S Lab2 -B Lab2/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+Exit code: 0
+$ cmake --build Lab2/build-release -j 4
+Exit code: 0
+f2919d390b3a9e7c30a88140d505d3000a07120a9033b0156518467a6bdeb4b5  Release/main.exe
+0b3137ed220ab4e7064b9ca9c18ecccd4cd8e6013b2f2524cee4cdd460d7053f  Release/no_mutex.exe
+
+$ g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only Lab2/main.cpp Lab2/no_mutex.cpp
+Exit code: 0
+objdump -p | Debug main.exe | clock from msvcrt.dll
+objdump -p | Release main.exe | clock from msvcrt.dll
+
+Normalized SHA-256 (Git LF) for files checked out with CRLF. Original hashes above use disk bytes.
+9ac0ec450e2bc363ccf38c87dc5ca239232633e44d79e309dc3e8aae68c10180  main.cpp

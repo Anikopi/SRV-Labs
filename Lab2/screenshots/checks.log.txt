@@ -1,0 +1,71 @@
+Lab 2 | additional runs | Windows 11 | GCC 16.2.0 | see build-check.log.txt
+External durations measured with perf_counter from process creation through exit.
+
+2026-12-13T20:18:16+03:00 | Debug | main.exe
+t3: 0.178525
+t2: 0.182856
+t1: 0.177444
+Exit code: 0 | Elapsed (external): 1.023485 s
+
+2026-12-13T20:18:17+03:00 | Debug | main.exe
+t2: 0.179123
+t3: 0.180486
+t1: 0.182642
+Exit code: 0 | Elapsed (external): 1.020519 s
+
+2026-12-13T20:18:18+03:00 | Debug | main.exe
+t2: 0.180345
+t3: 0.166499
+t1: 0.180822
+Exit code: 0 | Elapsed (external): 1.021305 s
+
+2026-12-13T20:18:19+03:00 | Debug | no_mutex.exe
+t3: t2: t1: 0.179121
+0.1729740.174348
+Exit code: 0 | Elapsed (external): 1.025533 s
+
+2026-12-13T20:18:20+03:00 | Debug | no_mutex.exe
+t3t1: t2: : 0.1783190.182452
+
+0.181216
+Exit code: 0 | Elapsed (external): 1.029582 s
+
+2026-12-13T20:18:21+03:00 | Debug | no_mutex.exe
+t3: t2: t1: 0.1828820.179130.177118
+Exit code: 0 | Elapsed (external): 1.021042 s
+
+2026-12-13T20:18:22+03:00 | Release | main.exe
+t1: 0.179946
+t2: 0.17401
+t3: 0.179618
+Exit code: 0 | Elapsed (external): 1.023940 s
+
+2026-12-13T20:18:23+03:00 | Release | main.exe
+t2: 0.180981
+t3: 0.181784
+t1: 0.179875
+Exit code: 0 | Elapsed (external): 1.021027 s
+
+2026-12-13T20:18:24+03:00 | Release | main.exe
+t2: 0.163126
+t1: 0.165192
+t3: 0.165278
+Exit code: 0 | Elapsed (external): 1.020579 s
+
+2026-12-13T20:18:25+03:00 | Release | no_mutex.exe
+t3: t1: t2: 0.155513
+0.15334
+0.149652
+Exit code: 0 | Elapsed (external): 1.029904 s
+
+2026-12-13T20:18:26+03:00 | Release | no_mutex.exe
+t2: t1: t3: 0.17356
+0.182129
+0.172113
+Exit code: 0 | Elapsed (external): 1.025139 s
+
+2026-12-13T20:18:27+03:00 | Release | no_mutex.exe
+t3: t2: t1: 0.182596
+0.175169
+0.183217
+Exit code: 0 | Elapsed (external): 1.022879 s
