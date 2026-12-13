@@ -1,0 +1,14 @@
+Lab X | additional runs | Windows 11 | GCC 16.2.0 | see build-check.log.txt
+External durations measured with perf_counter from process creation through exit.
+
+2026-12-13T20:19:38+03:00 | Debug | main.exe
+Stress test: N=100, step=0.04, seed=5207, time=5 sec
+Published versions: 321
+Reader #1: 320 different versions, 10188031 checks
+Reader #2: 320 different versions, 9749397 checks
+Reader #3: 320 different versions, 9998166 checks
+Reader #4: 320 different versions, 9992430 checks
+Bad snapshots: 0
+Memory average/peak: 5450/5572 KB
+Exit code: 0 | Elapsed (external): 5.348813 s
+Two Release runs (same binary) are recorded in console.log.txt.
