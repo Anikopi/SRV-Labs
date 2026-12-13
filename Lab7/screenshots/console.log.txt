@@ -1,0 +1,41 @@
+ЛР 7. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
+Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
+Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
+В этих окнах показан короткий обмен. Передача длинных сообщений и проверка ограничений записаны в checks.log.txt.
+
+udp.png | Release | GCC 16.2.0
+2026-12-13T20:17:41+03:00 | udp_server.exe | exit=0 (0x00000000)
+>udp_server.exe
+UDP server started on port 54000
+Received: Hello UDP
+Received: Lab 7
+Received: #exit
+UDP server stopped
+
+udp_client.png | Release | GCC 16.2.0
+2026-12-13T20:17:42+03:00 | udp_client.exe | exit=0 (0x00000000)
+>udp_client.exe
+UDP messaging, command #exit finishes work
+> Hello UDP
+> Lab 7
+> #exit
+
+tcp.png | Release | GCC 16.2.0
+2026-12-13T20:17:44+03:00 | tcp_server.exe | exit=0 (0x00000000)
+>tcp_server.exe
+TCP server started on port 54001
+Client connected
+Message: Hello TCP
+Message: Lab 7
+Message: #exit
+TCP server stopped
+
+tcp_client.png | Release | GCC 16.2.0
+2026-12-13T20:17:45+03:00 | tcp_client.exe | exit=0 (0x00000000)
+>tcp_client.exe
+Connected by TCP. Command: #exit
+> Hello TCP
+Echo: Hello TCP
+> Lab 7
+Echo: Lab 7
+> #exit

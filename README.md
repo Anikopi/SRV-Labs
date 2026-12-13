@@ -20,14 +20,15 @@
 | **4** | **Три толстяка**<br>Несколько рабочих потоков, общие данные и три варианта развития событий | [Проект](Lab4) · [Отчёт](Lab4/Отчёт.docx) · [Результат](Lab4/screenshots/run.png) |
 | **5** | **Самодельный мьютекс**<br>Класс `SemaphoreMutex` на основе `std::counting_semaphore` | [Проект](Lab5) · [Отчёт](Lab5/Отчёт.docx) · [Результат](Lab5/screenshots/run.png) |
 | **6** | **Корутины**<br>Приостановка и возобновление корутины, реализация прогресс-бара | [Проект](Lab6) · [Отчёт](Lab6/Отчёт.docx) · [Результат](Lab6/screenshots/run.png) |
-| **7** | **UDP и TCP сокеты**<br>Четыре консольные программы: сервер и клиент для каждого протокола | [Проект](Lab7) · [Отчёт](Lab7/Отчёт.docx) · [UDP](Lab7/screenshots/udp.png) / [TCP](Lab7/screenshots/tcp.png) |
+| **7** | **UDP и TCP сокеты**<br>Сервер и клиент для каждого протокола | [Проект](Lab7) · [Отчёт](Lab7/Отчёт.docx) · UDP [сервер](Lab7/screenshots/udp.png) и [клиент](Lab7/screenshots/udp_client.png) · TCP [сервер](Lab7/screenshots/tcp.png) и [клиент](Lab7/screenshots/tcp_client.png) |
 | **X** | **Версионный lock-free стек**<br>Один писатель, несколько читателей и проверка согласованности данных | [Проект](LabX) · [Отчёт](LabX/Отчёт.docx) · [Результат](LabX/screenshots/run.png) |
 
 <details>
 <summary><b>Пример запуска: обмен сообщениями по TCP</b></summary>
 <br>
 <p align="center">
-  <img src="Lab7/screenshots/tcp.png" alt="Запуск TCP-сервера и клиента" width="90%">
+  <img src="Lab7/screenshots/tcp.png" alt="TCP-сервер принимает две строки и #exit" width="47%">
+  <img src="Lab7/screenshots/tcp_client.png" alt="TCP-клиент выводит два эха" width="47%">
 </p>
 </details>
 
@@ -65,7 +66,7 @@ cmake --build Lab1/build-msvc --config Release
 
 Во второй работе после сборки `Lab2` запускаются два варианта: `main.exe` с мьютексом и `no_mutex.exe` без переменной `m`.
 
-Для седьмой работы после сборки в `Lab7/build` появятся `udp_server`, `udp_client`, `tcp_server` и `tcp_client`. Сначала запускается сервер, затем клиент в другом терминале.
+Для седьмой работы после сборки в `Lab7/build` появятся `udp_server`, `udp_client`, `tcp_server` и `tcp_client`. Сначала запустите сервер, затем соответствующий клиент в другом окне. Обмен идёт на 127.0.0.1 через порт 54000 для UDP и 54001 для TCP. Для завершения введите `#exit` отдельной строкой. В [журнале ЛР 7](Lab7/screenshots/checks.log.txt) есть ввод и вывод для 1500, 2048 и 2049 байт. Для проверки границ строк дополнительно использовалось локальное тестовое соединение.
 
 ### ЛРX
 

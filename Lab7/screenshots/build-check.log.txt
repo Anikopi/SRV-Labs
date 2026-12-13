@@ -1,0 +1,34 @@
+2026-12-13T20:16:37+03:00
+Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
+Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
+d9afde28618f8614240fdb9af12d6f12e542688b159759733ec69972b18809eb  CMakeLists.txt
+b55ec9964ec7f95e5480903b266474d8548652c4bfdfd326218b9df687cb8c18  tcp_client.cpp
+6bffbc3fe2834cc581bf7970c8bffb5efe8f763a143a579e9f9ab09cc29df4f8  tcp_message.h
+d8500e75623fd37ebecf5ceb147e6ae6baa2954572a634b354f40198e925d3af  tcp_server.cpp
+b2041162d216632187e526e5f5490515a3e3964eeac33f7b298257831f26e7ea  udp_client.cpp
+97e369efa0c20fe04f284edf42abbfd8ea361eaa70241e0a0edcf4087ef32e20  udp_server.cpp
+$ cmake -S Lab7 -B Lab7/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+Exit code: 0
+$ cmake --build Lab7/build-debug -j 4
+Exit code: 0
+b2a25b04562915f8e190bbffa44e90dec5840e98c60df0bb8d0c9a9ea457824c  Debug/tcp_client.exe
+db737c50122121d0a47e3a406f980e2506f09bd02605ed2e93a9a169fae7b4dd  Debug/tcp_server.exe
+6b90108fac75dbccaa0c6be3cc796d3cb8b5a5825349a3bb787819debfa8fcd0  Debug/udp_client.exe
+de6c2a0f4f3c58d1405ba745bfc6e8364942744a88bb27946c6099cbcaa37a44  Debug/udp_server.exe
+$ cmake -S Lab7 -B Lab7/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+Exit code: 0
+$ cmake --build Lab7/build-release -j 4
+Exit code: 0
+25cc934e3128d99c1da70a0d8d850558f8fba61fade21a7a15fd4a3263ac144d  Release/tcp_client.exe
+40d00ef1deaeb333a6e88a1f311e512f3c42e0c49ced6307f48c4ae293b2d40f  Release/tcp_server.exe
+3000b7d330cb517b02be317c38de33c79f842cc5d613532504abbb31e6d32117  Release/udp_client.exe
+a3b4eb58c50d86ca5bf5624fb092ddd2f126ea703748af09b1aeb4c52da604fa  Release/udp_server.exe
+
+$ g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only Lab7/tcp_client.cpp Lab7/tcp_server.cpp Lab7/udp_client.cpp Lab7/udp_server.cpp
+Exit code: 0
+
+Normalized SHA-256 (Git LF) for files checked out with CRLF. Original hashes above use disk bytes.
+54a91562c2542493ce0f6d3e7d0bf1f2b05bf9c629e5f77778d0e2cf47d8812f  CMakeLists.txt
+526a8bed95d8b539e12981b6e409781e3630e44d6e2b1fc4d58a76c969b72b5c  tcp_client.cpp
+f1c5d06d2df6fbf293b3c6e7ba8fbe9c1b079c73ea4f6c92eb90a61d9cb0e9d0  udp_client.cpp
+51ed93f7727d3709ad04bdefd5f6c5f7862b830975b37aba1700f1d9be6c7080  udp_server.cpp

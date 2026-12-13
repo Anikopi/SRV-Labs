@@ -1,7 +1,5 @@
 #pragma once
 
-#include <algorithm>
-#include <climits>
 #include <iostream>
 #include <string>
 #include <winsock2.h>
@@ -17,8 +15,7 @@ inline bool send_message(SOCKET socket, const std::string& message) {
     const std::string data = message + '\n';
     std::size_t position = 0;
     while (position < data.size()) {
-        const auto remaining = data.size() - position;
-        const int length = static_cast<int>((std::min)(remaining, std::size_t{INT_MAX}));
+        const int length = static_cast<int>(data.size() - position);
         const int sent = send(socket, data.data() + position, length, 0);
         if (sent == SOCKET_ERROR) {
             const int error = WSAGetLastError();
