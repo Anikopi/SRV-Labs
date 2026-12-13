@@ -1,0 +1,91 @@
+ЛР 1. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
+Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
+Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
+Коды завершения исходного цикла в консоли показаны как знаковые числа Windows.
+Замеры на снимках не входят в новую выборку из пяти повторов каждого режима (checks.log.txt). Предыдущая серия в whole-process.log.txt сохранена.
+
+original_debug.png | Debug | GCC 16.2.0
+2026-12-13T20:16:59+03:00 | original.exe | exit=3 (0x00000003)
+2026-12-13T20:16:59+03:00 | original_fixed.exe | exit=0 (0x00000000)
+>original.exe
+4
+3
+2
+1
+0
+Exit code: 3
+
+>original_fixed.exe
+4
+3
+2
+1
+0
+Exit code: 0
+
+factorial_debug.png | Debug | MSVC 19.44.35230
+2026-12-13T20:17:00+03:00 | factorial.exe | exit=0 (0x00000000)
+>factorial.exe
+Result: 10! = 3628800
+Attempts: 10000000
+Elapsed time: 0.075 sec
+
+threads_debug.png | Debug | GCC 16.2.0
+2026-12-13T20:17:01+03:00 | threads.exe | exit=0 (0x00000000)
+2026-12-13T20:17:01+03:00 | threads.exe | exit=0 (0x00000000)
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+1
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.203 sec
+
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+2
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.096 sec
+
+original.png | Release | GCC 16.2.0
+2026-12-13T20:17:03+03:00 | original.exe | exit=3221225477 (0xC0000005)
+2026-12-13T20:17:03+03:00 | original_fixed.exe | exit=0 (0x00000000)
+>original.exe
+4
+3
+2
+1
+0
+Exit code: -1073741819
+
+>original_fixed.exe
+4
+3
+2
+1
+0
+Exit code: 0
+
+factorial_release.png | Release | MSVC 19.44.35230
+2026-12-13T20:17:04+03:00 | factorial.exe | exit=0 (0x00000000)
+>factorial.exe
+Result: 10! = 3628800
+Attempts: 10000000
+Elapsed time: 0.035 sec
+
+threads_release.png | Release | GCC 16.2.0
+2026-12-13T20:17:05+03:00 | threads.exe | exit=0 (0x00000000)
+2026-12-13T20:17:06+03:00 | threads.exe | exit=0 (0x00000000)
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+1
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.064 sec
+
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+2
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.036 sec

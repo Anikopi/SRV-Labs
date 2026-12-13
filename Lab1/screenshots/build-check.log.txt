@@ -1,0 +1,60 @@
+2026-12-13T20:15:50+03:00
+Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
+Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
+97f8286f2ea9a125dfdd31dd483e3ca2cab85c46ead698cae5edbc97003305b7  CMakeLists.txt
+3b9606a23385bdda053042872fb72e61a91fb03a082c6c4f797084b8a472143d  factorial.cpp
+0c4d87179623584ed15759e91bddbb63292d5357ee8cd55dacb995a5fae6351d  factorial_value.cpp
+befd52b8afd6eea394a228c3ccaa850d3e274c8a9e33236abea6634dcbabf8cd  factorial_value.h
+52df2102a9a3c172cfd5b530a2c90f563e094344ba85b34674d03f5f189cb747  original.cpp
+7433743e40aa98e0e559ff955f9007eface6302ab9dd05ac2b8b92f2d217840f  original_fixed.cpp
+83163e9b19e2556e7686b05d027eaee8941e63da12a5604b98142f1446a9fe2f  threads.cpp
+$ cmake -S Lab1 -B Lab1/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+Exit code: 0
+$ cmake --build Lab1/build-debug -j 4
+Exit code: 0
+90618ce4881a99cae9ad71bf147b0651dc538345afd2a27bbe0216bceda752d7  Debug/factorial.exe
+1f8a9ef034cbb336abe61d6aadf01185be2f9ad07dbfe9513aad1ec544c8ece0  Debug/original.exe
+d4b55456c953dd3e5e709e6797ef4417fe1635216602ae1d194f0aca6ae859ed  Debug/original_fixed.exe
+028db474c90444f4935742bbdc42bdb638954c9726c412a64223cf9afa051118  Debug/threads.exe
+$ cmake -S Lab1 -B Lab1/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+Exit code: 0
+$ cmake --build Lab1/build-release -j 4
+Exit code: 0
+f7a023646bcdb5a846f17831bf4984b37bb5cf67c5b0ce485d81fb6aba927a6a  Release/factorial.exe
+8c442e202a001ca4770a8badf67d58d3b98ad598ceecdf4160c60a31e1f5170d  Release/original.exe
+ce255fbf827773c83f0f9f05c03627a477f45fc64d290b96463bc6e31085d25d  Release/original_fixed.exe
+d8918c355a7f6153259b5b88d48094c4095a9860c96932ae77c3b20e541cdb79  Release/threads.exe
+$ cmake -S Lab1 -B Lab1/build-msvc -G "Visual Studio 17 2022" -A x64
+Exit code: 0
+$ cmake --build Lab1/build-msvc --config Debug --target factorial
+Exit code: 0
+b58100da8322fae353de04d7a15939c76489e4e20490ecc852000a6e35e7083a  MSVC/Debug/factorial.exe
+$ cmake --build Lab1/build-msvc --config Release --target factorial
+Exit code: 0
+62a6dcdfac11cd0449901c3ff4120b8114cc2e314e35cb8805027c65330dc9fc  MSVC/Release/factorial.exe
+
+$ g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only Lab1/factorial.cpp Lab1/factorial_value.cpp Lab1/original.cpp Lab1/original_fixed.cpp Lab1/threads.cpp
+Lab1\original.cpp: In function 'int main()':
+Lab1\original.cpp:6:43: warning: comparison of unsigned expression in '>= 0' is always true [-Wtype-limits]
+    6 |     for (unsigned int i = s.size() - 1; i >= 0; i--) {
+      |                                         ~~^~~~
+Exit code: 0
+objdump -p | Debug threads.exe | clock from msvcrt.dll
+objdump -p | Release threads.exe | clock from msvcrt.dll
+MSVC 19.44.35230 Release factorial.exe, loop (objdump -Cd):
+   140001557:	bb 80 96 98 00       	mov    $0x989680,%ebx
+   14000155c:	0f 1f 40 00          	nopl   0x0(%rax)
+   140001560:	b9 0a 00 00 00       	mov    $0xa,%ecx
+   140001565:	e8 b6 00 00 00       	call   0x140001620
+   14000156a:	48 8b f8             	mov    %rax,%rdi
+   14000156d:	48 83 eb 01          	sub    $0x1,%rbx
+   140001571:	75 ed                	jne    0x140001560
+GCC Release threads.exe (objdump -Cd):
+1400014b8:	e8 c3 00 00 00       	call   140001580 <calc_factorial(unsigned int)>
+1400b8225:	e8 56 93 f4 ff       	call   140001580 <calc_factorial(unsigned int)>
+1400b8275:	e8 06 93 f4 ff       	call   140001580 <calc_factorial(unsigned int)>
+
+Normalized SHA-256 (Git LF) for files checked out with CRLF. Original hashes above use disk bytes.
+58c4b074e36677fc1b267a7032133ac374de64623b51e8792712e2a0527722ca  factorial_value.cpp
+d65471b54e7d9884708ce6d61797754f2fc547c4a3bbdba0d8ea057b0f935de5  factorial_value.h
+d99cfc6795bcfd9c269cbab281cae8002ed0681263caff3de207bc19d129982c  original_fixed.cpp

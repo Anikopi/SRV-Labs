@@ -1,0 +1,210 @@
+Lab 1 | additional runs | Windows 11 | GCC 16.2.0 | see build-check.log.txt
+External durations measured with perf_counter from process creation through exit.
+
+2026-12-13T20:18:13+03:00 | Debug | factorial.exe
+Result: 10! = 3628800
+Attempts: 10000000
+Elapsed time: 0.099 sec
+Exit code: 0 | Elapsed (external): 0.287863 s
+
+2026-12-13T20:18:13+03:00 | Debug | original_fixed.exe
+4
+3
+2
+1
+0
+Exit code: 0 | Elapsed (external): 0.023794 s
+
+2026-12-13T20:18:13+03:00 | Debug | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.184 sec
+Exit code: 0 | Elapsed (external): 0.207522 s
+
+2026-12-13T20:18:13+03:00 | Debug | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.184 sec
+Exit code: 0 | Elapsed (external): 0.205092 s
+
+2026-12-13T20:18:13+03:00 | Debug | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.183 sec
+Exit code: 0 | Elapsed (external): 0.204480 s
+
+2026-12-13T20:18:14+03:00 | Debug | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.187 sec
+Exit code: 0 | Elapsed (external): 0.207172 s
+
+2026-12-13T20:18:14+03:00 | Debug | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.205 sec
+Exit code: 0 | Elapsed (external): 0.227973 s
+Median Debug Sequential | clock / process, s: 0.184000 0.207172
+
+2026-12-13T20:18:14+03:00 | Debug | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.097 sec
+Exit code: 0 | Elapsed (external): 0.120098 s
+
+2026-12-13T20:18:14+03:00 | Debug | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.099 sec
+Exit code: 0 | Elapsed (external): 0.121383 s
+
+2026-12-13T20:18:14+03:00 | Debug | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.097 sec
+Exit code: 0 | Elapsed (external): 0.118085 s
+
+2026-12-13T20:18:14+03:00 | Debug | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.099 sec
+Exit code: 0 | Elapsed (external): 0.120515 s
+
+2026-12-13T20:18:15+03:00 | Debug | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.094 sec
+Exit code: 0 | Elapsed (external): 0.115340 s
+Median Debug Parallel | clock / process, s: 0.097000 0.120098
+
+2026-12-13T20:18:15+03:00 | Debug | threads.exe  [stdin: 0]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.196 sec
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.097 sec
+Exit code: 0 | Elapsed (external): 0.314394 s
+
+2026-12-13T20:18:15+03:00 | Release | factorial.exe
+Result: 10! = 3628800
+Attempts: 10000000
+Elapsed time: 0.031 sec
+Exit code: 0 | Elapsed (external): 0.199719 s
+
+2026-12-13T20:18:15+03:00 | Release | original_fixed.exe
+4
+3
+2
+1
+0
+Exit code: 0 | Elapsed (external): 0.023446 s
+
+2026-12-13T20:18:15+03:00 | Release | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.062 sec
+Exit code: 0 | Elapsed (external): 0.085019 s
+
+2026-12-13T20:18:15+03:00 | Release | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.058 sec
+Exit code: 0 | Elapsed (external): 0.079549 s
+
+2026-12-13T20:18:15+03:00 | Release | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.058 sec
+Exit code: 0 | Elapsed (external): 0.078726 s
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.058 sec
+Exit code: 0 | Elapsed (external): 0.078945 s
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 1]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.062 sec
+Exit code: 0 | Elapsed (external): 0.083268 s
+Median Release Sequential | clock / process, s: 0.058000 0.079549
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.034 sec
+Exit code: 0 | Elapsed (external): 0.054316 s
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.034 sec
+Exit code: 0 | Elapsed (external): 0.056126 s
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.035 sec
+Exit code: 0 | Elapsed (external): 0.054617 s
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.034 sec
+Exit code: 0 | Elapsed (external): 0.055051 s
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 2]
+0 - both, 1 - sequential, 2 - parallel
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.034 sec
+Exit code: 0 | Elapsed (external): 0.054825 s
+Median Release Parallel | clock / process, s: 0.034000 0.054825
+
+2026-12-13T20:18:16+03:00 | Release | threads.exe  [stdin: 0]
+0 - both, 1 - sequential, 2 - parallel
+One after another
+Answers: 3628800, 3628800
+Sequential elapsed: 0.058 sec
+Two std::thread objects
+Answers: 3628800, 3628800
+Parallel elapsed: 0.036 sec
+Exit code: 0 | Elapsed (external): 0.114791 s
+
+2026-12-14T00:36:55+03:00 | Debug | threads.exe [stdin: 3]
+0 - both, 1 - sequential, 2 - parallel
+Exit code: 1 (expected) | Elapsed (external): 0.027941 s
+
+2026-12-14T00:36:55+03:00 | Debug | threads.exe [stdin: wrong]
+0 - both, 1 - sequential, 2 - parallel
+Exit code: 1 (expected) | Elapsed (external): 0.025825 s
+
+2026-12-14T00:36:55+03:00 | Release | threads.exe [stdin: 3]
+0 - both, 1 - sequential, 2 - parallel
+Exit code: 1 (expected) | Elapsed (external): 0.029238 s
+
+2026-12-14T00:36:55+03:00 | Release | threads.exe [stdin: wrong]
+0 - both, 1 - sequential, 2 - parallel
+Exit code: 1 (expected) | Elapsed (external): 0.025502 s
