@@ -1,9 +1,8 @@
-Lab 6 | additional runs | Windows 11 | GCC 16.2.0 | see build-check.log.txt
-External durations measured with perf_counter from process creation through exit.
+Lab 6 | Windows 11 | GCC 16.2.0 | see build-check.log.txt
+Each update of the progress bar is shown on a separate line.
 
-2026-12-13T20:19:30+03:00 | Debug | main.exe
-Number from coroutine: 5207
-
+2026-12-17T23:39:21+03:00 | Debug | main.exe
+My number: 5207
 [S                                       ]   3.1%
 [ST                                      ]   6.2%
 [STE                                     ]   9.4%
@@ -37,53 +36,10 @@ Number from coroutine: 5207
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFAN  ]  96.9%
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFANIA] 100.0%
 Completed!
-Exit code: 0 | Elapsed (external): 1.107458 s
+Exit code: 0
 
-2026-12-13T20:19:31+03:00 | Debug | main.exe ANNA
-Number from coroutine: 5207
-
-[                    ]   3.1%
-[A                   ]   6.2%
-[A                   ]   9.4%
-[AN                  ]  12.5%
-[ANN                 ]  15.6%
-[ANN                 ]  18.8%
-[ANNA                ]  21.9%
-[ANNAA               ]  25.0%
-[ANNAA               ]  28.1%
-[ANNAAN              ]  31.2%
-[ANNAAN              ]  34.4%
-[ANNAANN             ]  37.5%
-[ANNAANNA            ]  40.6%
-[ANNAANNA            ]  43.8%
-[ANNAANNAA           ]  46.9%
-[ANNAANNAAN          ]  50.0%
-[ANNAANNAAN          ]  53.1%
-[ANNAANNAANN         ]  56.2%
-[ANNAANNAANN         ]  59.4%
-[ANNAANNAANNA        ]  62.5%
-[ANNAANNAANNAA       ]  65.6%
-[ANNAANNAANNAA       ]  68.8%
-[ANNAANNAANNAAN      ]  71.9%
-[ANNAANNAANNAANN     ]  75.0%
-[ANNAANNAANNAANN     ]  78.1%
-[ANNAANNAANNAANNA    ]  81.2%
-[ANNAANNAANNAANNA    ]  84.4%
-[ANNAANNAANNAANNAA   ]  87.5%
-[ANNAANNAANNAANNAAN  ]  90.6%
-[ANNAANNAANNAANNAAN  ]  93.8%
-[ANNAANNAANNAANNAANN ]  96.9%
-[ANNAANNAANNAANNAANNA] 100.0%
-Completed!
-Exit code: 0 | Elapsed (external): 1.027798 s
-
-2026-12-13T20:19:32+03:00 | Debug | main.exe ""
-Name must not be empty.
-Exit code: 1 | Elapsed (external): 0.021591 s
-
-2026-12-13T20:19:32+03:00 | Release | main.exe
-Number from coroutine: 5207
-
+2026-12-17T23:39:25+03:00 | Release | main.exe
+My number: 5207
 [S                                       ]   3.1%
 [ST                                      ]   6.2%
 [STE                                     ]   9.4%
@@ -117,46 +73,4 @@ Number from coroutine: 5207
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFAN  ]  96.9%
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFANIA] 100.0%
 Completed!
-Exit code: 0 | Elapsed (external): 1.023723 s
-
-2026-12-13T20:19:33+03:00 | Release | main.exe ANNA
-Number from coroutine: 5207
-
-[                    ]   3.1%
-[A                   ]   6.2%
-[A                   ]   9.4%
-[AN                  ]  12.5%
-[ANN                 ]  15.6%
-[ANN                 ]  18.8%
-[ANNA                ]  21.9%
-[ANNAA               ]  25.0%
-[ANNAA               ]  28.1%
-[ANNAAN              ]  31.2%
-[ANNAAN              ]  34.4%
-[ANNAANN             ]  37.5%
-[ANNAANNA            ]  40.6%
-[ANNAANNA            ]  43.8%
-[ANNAANNAA           ]  46.9%
-[ANNAANNAAN          ]  50.0%
-[ANNAANNAAN          ]  53.1%
-[ANNAANNAANN         ]  56.2%
-[ANNAANNAANN         ]  59.4%
-[ANNAANNAANNA        ]  62.5%
-[ANNAANNAANNAA       ]  65.6%
-[ANNAANNAANNAA       ]  68.8%
-[ANNAANNAANNAAN      ]  71.9%
-[ANNAANNAANNAANN     ]  75.0%
-[ANNAANNAANNAANN     ]  78.1%
-[ANNAANNAANNAANNA    ]  81.2%
-[ANNAANNAANNAANNA    ]  84.4%
-[ANNAANNAANNAANNAA   ]  87.5%
-[ANNAANNAANNAANNAAN  ]  90.6%
-[ANNAANNAANNAANNAAN  ]  93.8%
-[ANNAANNAANNAANNAANN ]  96.9%
-[ANNAANNAANNAANNAANNA] 100.0%
-Completed!
-Exit code: 0 | Elapsed (external): 1.019824 s
-
-2026-12-13T20:19:34+03:00 | Release | main.exe ""
-Name must not be empty.
-Exit code: 1 | Elapsed (external): 0.021374 s
+Exit code: 0

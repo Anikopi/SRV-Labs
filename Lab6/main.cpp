@@ -1,8 +1,9 @@
+#include <chrono>
 #include <coroutine>
 #include <iomanip>
 #include <iostream>
 #include <string_view>
-#include <windows.h>
+#include <thread>
 
 class Coro {
 public:
@@ -30,9 +31,10 @@ private:
 };
 
 Coro progress_work(int steps) {
+    using namespace std::chrono_literals;
     int stage = 0;
     while (stage < steps) {
-        Sleep(25);
+        std::this_thread::sleep_for(25ms);
         ++stage;
         co_yield stage;
     }
@@ -51,14 +53,10 @@ void draw_bar(int stage, int steps, std::string_view name) {
               << (100.0 * stage / steps) << '%' << std::flush;
 }
 
-int main(int argc, char* argv[]) {
-    const std::string_view name = argc > 1 ? argv[1] : "STEFANIA";
-    if (name.empty()) {
-        std::cerr << "Name must not be empty.\n";
-        return 1;
-    }
+int main() {
+    const std::string_view name = "STEFANIA";
     auto number_example = [](int number) -> Coro {
-        std::cout << "Number from coroutine: " << number << std::endl;
+        std::cout << "My number: " << number << std::endl;
         co_return;
     };
     auto example = number_example(5207);

@@ -1,11 +1,15 @@
-ЛР 6. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
-Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
-Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
-progress.png снят в процессе перерисовки той же строки, run.png — после строки Completed! Все 32 шага дополнительного запуска есть в checks.log.txt.
+ЛР 6. Windows Console Host (cmd.exe), Release, GCC 16.2.0.
+2026-12-17T23:39:38+03:00 | main.exe | exit=0
+Оба снимка сделаны во время одного запуска. Ниже приведён текст из буфера консоли.
+Команды сборки и контрольные суммы записаны в build-check.log.txt.
 
-progress.png + run.png | Release | GCC 16.2.0
-2026-12-13T20:17:39+03:00 | main.exe | exit=0 (0x00000000)
+progress.png
 >main.exe
-Number from coroutine: 5207
+My number: 5207
+[STEFANIAST                              ]  25.0%
+
+run.png
+>main.exe
+My number: 5207
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFANIA] 100.0%
 Completed!

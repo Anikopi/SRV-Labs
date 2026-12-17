@@ -1,6 +1,5 @@
 $ main.exe
-Number from coroutine: 5207
-
+My number: 5207
 [S                                       ]   3.1%
 [ST                                      ]   6.2%
 [STE                                     ]   9.4%
@@ -34,5 +33,4 @@ Number from coroutine: 5207
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFAN  ]  96.9%
 [STEFANIASTEFANIASTEFANIASTEFANIASTEFANIA] 100.0%
 Completed!
-
 Exit code: 0
