@@ -1,6 +1,7 @@
-Лабораторная №X. 18.12.2026
+Лабораторная №X. 19.12.2026
 Windows 11 x64, CMake 4.4.4, Ninja 1.13.2, GCC 16.2.0 (MinGW-w64).
-Из папки с LabX выполните в PowerShell
+Оставьте main.cpp, node.hpp и lock_free_versioned_stack.hpp рядом с CMakeLists.txt.
+Откройте PowerShell в папке, которая содержит LabX, и выполните команды ниже.
 
 cmake -S LabX -B LabX/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build LabX/build

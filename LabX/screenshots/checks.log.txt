@@ -1,12 +1,12 @@
-2026-12-18T19:43:07+03:00 | Debug | GCC 16.2.0
+2026-12-19T01:11:56+03:00 | Debug | g++ (GCC) 16.2.0
 > .\LabX\build-debug\main.exe
 Stress test: N=100, step=0.04, seed=5207, time=5 sec
-Published versions: 316
-Reader #1: 316 different versions, 8861744 checks
-Reader #2: 316 different versions, 8838539 checks
-Reader #3: 316 different versions, 8910163 checks
-Reader #4: 316 different versions, 8821639 checks
+Published versions: 25006783
+Reader #1: 6140271 versions
+Reader #2: 6018440 versions
+Reader #3: 6125385 versions
+Reader #4: 6081725 versions
 Bad snapshots: 0
-Memory average/peak: 5193/5280 KiB
-Exit code: 0 | Elapsed (external): 5.238 s
+Memory average/peak: 3931/3932 KiB
+Exit code: 0 | Elapsed (external): 5.294 s
 Release runs: console.log.txt

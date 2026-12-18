@@ -1,24 +1,24 @@
 Лабораторная №X. Два запуска одной сборки Release в Windows Console Host.
 Текст считан из буфера консоли после каждого запуска. SHA-256 в build-check.log.txt.
 
-run.png | 2026-12-18T19:43:13+03:00 | exit=0
+run.png | 2026-12-19T01:12:09+03:00 | exit=0
 >main.exe
 Stress test: N=100, step=0.04, seed=5207, time=5 sec
-Published versions: 317
-Reader #1: 317 different versions, 19764792 checks
-Reader #2: 316 different versions, 19809201 checks
-Reader #3: 316 different versions, 22177983 checks
-Reader #4: 316 different versions, 22359339 checks
+Published versions: 39499956
+Reader #1: 14298119 versions
+Reader #2: 14227282 versions
+Reader #3: 14286613 versions
+Reader #4: 14447789 versions
 Bad snapshots: 0
-Memory average/peak: 5002/5076 KiB
+Memory average/peak: 5062/5144 KiB
 
-run_repeat.png | 2026-12-18T19:43:19+03:00 | exit=0
+run_repeat.png | 2026-12-19T01:12:16+03:00 | exit=0
 >main.exe
 Stress test: N=100, step=0.04, seed=5207, time=5 sec
-Published versions: 321
-Reader #1: 321 different versions, 18504676 checks
-Reader #2: 321 different versions, 18409503 checks
-Reader #3: 320 different versions, 21605951 checks
-Reader #4: 321 different versions, 21959902 checks
+Published versions: 37862087
+Reader #1: 14521731 versions
+Reader #2: 14634653 versions
+Reader #3: 14263002 versions
+Reader #4: 14479729 versions
 Bad snapshots: 0
-Memory average/peak: 3851/3852 KiB
+Memory average/peak: 3926/3928 KiB

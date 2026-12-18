@@ -78,9 +78,9 @@ cmake --build LabX/build
 .\LabX\build\main.exe
 ```
 
-Один писатель публикует новую версию стека после серии операций. Четыре читателя отмечают, какую версию проверяют. Писатель освобождает старые узлы с учётом этих отметок. Через пять секунд программа выводит число версий, проверок и нарушений, а также расход памяти.
+В [node.hpp](LabX/node.hpp) и [lock_free_versioned_stack.hpp](LabX/lock_free_versioned_stack.hpp) приведён стек из лекции № 8 (слайды 18–22, 43 и 45). Каждое добавление и каждое успешное снятие точки создают версию. В [main.cpp](LabX/main.cpp) один писатель меняет стек, четыре читателя проверяют точки параболы. После пяти секунд программа выводит число публикаций, число успешных подписок каждого читателя, количество нарушений и расход памяти.
 
-В отчёте сопоставлены [два запуска](LabX/screenshots/console.log.txt) одной [сборки Release](LabX/screenshots/build-check.log.txt) 18 декабря. Снимки и текст совпадают для каждого запуска — [первый снимок](LabX/screenshots/run.png) и [вывод](LabX/screenshots/run.log.txt), [второй снимок](LabX/screenshots/run_repeat.png) и [вывод](LabX/screenshots/run_repeat.log.txt).
+В отчёте сопоставлены [два запуска](LabX/screenshots/console.log.txt) одной [сборки Release](LabX/screenshots/build-check.log.txt) 19 декабря. Снимки и текст совпадают для каждого запуска — [первый снимок](LabX/screenshots/run.png) и [вывод](LabX/screenshots/run.log.txt), [второй снимок](LabX/screenshots/run_repeat.png) и [вывод](LabX/screenshots/run_repeat.log.txt).
 
 ## Как сверить отчёт с запуском
 
