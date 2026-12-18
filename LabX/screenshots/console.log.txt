@@ -1,28 +1,24 @@
-ЛР X. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
-Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
-Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
-В обоих сеансах запущен один и тот же файл Release/main.exe. Журналы run.log.txt и run_repeat.log.txt относятся к эксперименту 12.12.2026.
+Лабораторная №X. Два запуска одной сборки Release в Windows Console Host.
+Текст считан из буфера консоли после каждого запуска. SHA-256 в build-check.log.txt.
 
-run.png | Release | GCC 16.2.0
-2026-12-13T20:17:47+03:00 | main.exe | exit=0 (0x00000000)
+run.png | 2026-12-18T19:43:13+03:00 | exit=0
+>main.exe
+Stress test: N=100, step=0.04, seed=5207, time=5 sec
+Published versions: 317
+Reader #1: 317 different versions, 19764792 checks
+Reader #2: 316 different versions, 19809201 checks
+Reader #3: 316 different versions, 22177983 checks
+Reader #4: 316 different versions, 22359339 checks
+Bad snapshots: 0
+Memory average/peak: 5002/5076 KiB
+
+run_repeat.png | 2026-12-18T19:43:19+03:00 | exit=0
 >main.exe
 Stress test: N=100, step=0.04, seed=5207, time=5 sec
 Published versions: 321
-Reader #1: 320 different versions, 30951826 checks
-Reader #2: 320 different versions, 30594799 checks
-Reader #3: 320 different versions, 31108202 checks
-Reader #4: 320 different versions, 31159493 checks
+Reader #1: 321 different versions, 18504676 checks
+Reader #2: 321 different versions, 18409503 checks
+Reader #3: 320 different versions, 21605951 checks
+Reader #4: 321 different versions, 21959902 checks
 Bad snapshots: 0
-Memory average/peak: 5003/5096 KB
-
-run_repeat.png | Release | GCC 16.2.0
-2026-12-13T20:17:53+03:00 | main.exe | exit=0 (0x00000000)
->main.exe
-Stress test: N=100, step=0.04, seed=5207, time=5 sec
-Published versions: 320
-Reader #1: 320 different versions, 31248266 checks
-Reader #2: 320 different versions, 31384563 checks
-Reader #3: 320 different versions, 31313533 checks
-Reader #4: 320 different versions, 31256085 checks
-Bad snapshots: 0
-Memory average/peak: 3868/3888 KB
+Memory average/peak: 3851/3852 KiB

@@ -1,79 +1,110 @@
 #include <atomic>
 #include <cmath>
+#include <deque>
 #include <iostream>
 #include <memory>
 #include <random>
 #include <thread>
+#include <utility>
 #include <vector>
 #include <windows.h>
 #include <psapi.h>
+
+constexpr int readers_count = 4;
 
 struct Position {
     double x;
     double y;
 };
 
-struct StackNode {
-    Position position;
-    StackNode* next{nullptr};
+struct Node {
+    Position data;
+    const Node* next;
 };
 
-struct StackVersion {
-    StackNode* top;
-    unsigned long long number;
+struct VersionedHead {
+    const Node* head;
+    unsigned number;
+    std::vector<std::unique_ptr<Node>> trash;
 };
 
-class VersionedStack {
-    StackVersion initial{nullptr, 0};
-    std::atomic<StackVersion*> current{&initial};
-    std::vector<std::unique_ptr<StackNode>> nodes;
-    std::vector<std::unique_ptr<StackVersion>> history;
+// Один писатель и несколько читателей. Лекция 8, слайды 19–22, 41–45.
+class LockFreeVersionedStack {
+    std::vector<std::unique_ptr<Node>> nodes;
+    std::vector<std::unique_ptr<Node>> removed;
+    std::deque<VersionedHead> snapshots;
+    const VersionedHead empty{nullptr, 0, {}};
+    std::atomic<const VersionedHead*> current{&empty};
+    // 0 означает, что читатель не использует узлы стека.
+    std::atomic<unsigned> subscribers[readers_count]{};
+
+    const Node* top() const {
+        return nodes.empty() ? nullptr : nodes.back().get();
+    }
+
+    void update_trash() {
+        unsigned oldest = versions();
+        for (const auto& reader : subscribers) {
+            unsigned v = reader.load();
+            if (v != 0 && v < oldest) oldest = v;
+        }
+        // Вместе со старой версией освобождаются снятые при её создании узлы.
+        while (snapshots.front().number < oldest) {
+            snapshots.pop_front();
+        }
+    }
+
 public:
-    void change(const std::vector<Position>& fresh, int pops) {
-        StackVersion* old = current.load(std::memory_order_relaxed);
-        StackNode* base = old->top;
-        while (pops-- > 0 && base != nullptr) {
-            base = base->next;
-        }
-        const unsigned long long version = old->number + 1;
-        for (const auto& item : fresh) {
-            nodes.push_back(std::make_unique<StackNode>(StackNode{item, base}));
-            base = nodes.back().get();
-        }
-        history.push_back(std::make_unique<StackVersion>(StackVersion{base, version}));
-        current.store(history.back().get(), std::memory_order_release);
-    }
-    const StackVersion* read() const { return current.load(std::memory_order_acquire); }
-    unsigned long long versions() const { return current.load(std::memory_order_acquire)->number; }
-    void destroy_all() {
-        current.store(&initial, std::memory_order_relaxed);
-        history.clear();
-        nodes.clear();
-    }
-};
+    // Только писатель меняет стек. Читатели видят результат после publish().
+    int size() const { return static_cast<int>(nodes.size()); }
 
-bool consistent(const StackNode* head, double h) {
-    const double tolerance = 1e-9;
-    const StackNode* prev = nullptr;
-    while (head) {
-        const double x = head->position.x;
-        const double y = head->position.y;
-        if (!std::isfinite(x) || !std::isfinite(y) || x < -tolerance || x > 4.0 + tolerance) return false;
-        if (std::fabs(y + x * x - 4.0 * x) > tolerance) return false;
-        if (prev && std::fabs(prev->position.x - x - h) > tolerance) return false;
-        prev = head;
-        head = head->next;
+    void push(Position p) {
+        nodes.push_back(std::make_unique<Node>(p, top()));
     }
-    return true;
-}
 
-bool working_set_kb(std::size_t& result) {
-    PROCESS_MEMORY_COUNTERS counters{};
-    if (GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters))) {
-        result = counters.WorkingSetSize / 1024;
+    bool pop() {
+        if (nodes.empty()) return false;
+        removed.push_back(std::move(nodes.back()));
+        nodes.pop_back();
         return true;
     }
-    return false;
+
+    void publish() {
+        // При добавлении в конец deque адреса старых снимков сохраняются.
+        snapshots.push_back({top(), versions() + 1, std::move(removed)});
+        current.store(&snapshots.back());
+        update_trash();
+    }
+
+    const VersionedHead* subscribe(int id) {
+        // Пока номер неизвестен, защищаем все версии начиная с первой.
+        subscribers[id].store(1);
+        const auto* snapshot = current.load();
+        subscribers[id].store(snapshot->number);
+        return snapshot;
+    }
+
+    void unsubscribe(int id) { subscribers[id].store(0); }
+    unsigned versions() const { return current.load()->number; }
+};
+
+Position point(int i, int n) {
+    double x = 4.0 * i / n;
+    return {x, 4.0 * x - x * x};
+}
+
+bool consistent(const Node* node, double h) {
+    const double eps = 1e-9;
+    while (node) {
+        double x = node->data.x;
+        double y = node->data.y;
+        if (!std::isfinite(x) || !std::isfinite(y)) return false;
+        if (x < -eps || x > 4.0 + eps) return false;
+        if (std::fabs(y - (4.0 * x - x * x)) > eps) return false;
+        if (node->next && std::fabs(x - node->next->data.x - h) > eps) return false;
+        node = node->next;
+    }
+    return true;
 }
 
 int main() {
@@ -81,90 +112,74 @@ int main() {
     const double h = 4.0 / n;
     const int seed = 5207;
     const int seconds = 5;
-    const int readers_count = 4;
-    VersionedStack stack;
+    LockFreeVersionedStack stack;
     std::atomic<bool> active{true};
     std::atomic<int> bad{0};
-    unsigned long long read_total[readers_count]{};
-    unsigned long long version_total[readers_count]{};
-    unsigned long long last_read[readers_count]{};
+    unsigned long long checks[readers_count]{};
+    unsigned seen[readers_count]{};
 
     std::thread producer([&]() {
         std::mt19937 gen(seed);
         while (active) {
-            auto* state = stack.read();
-            auto* top = state->top;
-            const double old_x = top ? top->position.x : -h;
-            int additions = 0;
-            int removals = 0;
-            if (old_x >= 4.0 - 1e-9) {
-                removals = static_cast<int>(gen() % 4) + 1;
-            } else {
-                additions = static_cast<int>(gen() % 4) + 1;
-                removals = static_cast<int>(gen() % 3);
+            // В полной сетке N + 1 точек, включая обе границы.
+            bool full = stack.size() == n + 1;
+            int pops = full ? 1 + gen() % 4 : gen() % 3;
+            int pushes = full ? 0 : 1 + gen() % 4;
+            for (int i = 0; i < pops; ++i) stack.pop();
+            for (int i = 0; i < pushes && stack.size() <= n; ++i) {
+                // После снятия узлов размер стека равен индексу следующей точки.
+                stack.push(point(stack.size(), n));
             }
-            auto* base = top;
-            for (int i = 0; i < removals && base; ++i) base = base->next;
-            double last_x = base ? base->position.x : -h;
-            if (old_x < 4.0 - 1e-9) {
-                int possible = static_cast<int>((4.0 - last_x) / h + 1e-9);
-                if (additions > possible) additions = possible;
-                std::vector<Position> points;
-                for (int i = 0; i < additions; ++i) {
-                    last_x += h;
-                    points.push_back({last_x, 4.0 * last_x - last_x * last_x});
-                }
-                stack.change(points, removals);
-            } else {
-                stack.change({}, removals);
-            }
+            stack.publish();
             Sleep(1);
         }
     });
 
-    std::vector<std::thread> consumers;
-    for (int i = 0; i < readers_count; ++i) {
-        consumers.emplace_back([&, i]() {
+    std::thread readers[readers_count];
+    for (int id = 0; id < readers_count; ++id) {
+        readers[id] = std::thread([&, id]() {
+            unsigned last = 0;
             while (active) {
-                auto* version = stack.read();
-                if (!consistent(version->top, h)) bad.fetch_add(1);
-                ++read_total[i];
-                if (version->number != last_read[i]) {
-                    ++version_total[i];
-                    last_read[i] = version->number;
+                const auto* snapshot = stack.subscribe(id);
+                if (!consistent(snapshot->head, h)) ++bad;
+                ++checks[id];
+                if (snapshot->number != last) {
+                    ++seen[id];
+                    last = snapshot->number;
                 }
+                stack.unsubscribe(id);
             }
         });
     }
 
-    std::size_t sum = 0;
-    std::size_t maximum = 0;
+    std::size_t sum = 0, peak = 0;
     int measurements = 0;
-    const ULONGLONG start = GetTickCount64();
+    const auto start = GetTickCount64();
     while (GetTickCount64() - start < seconds * 1000ULL) {
         Sleep(50);
-        std::size_t value = 0;
-        if (working_set_kb(value)) {
-            sum += value;
-            if (value > maximum) maximum = value;
+        PROCESS_MEMORY_COUNTERS counters{};
+        if (GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters))) {
+            std::size_t kb = counters.WorkingSetSize / 1024;
+            sum += kb;
+            if (kb > peak) peak = kb;
             ++measurements;
         }
     }
     active = false;
     producer.join();
-    for (auto& consumer : consumers) consumer.join();
+    for (auto& reader : readers) reader.join();
 
     std::cout << "Stress test: N=" << n << ", step=" << h << ", seed=" << seed << ", time=" << seconds << " sec\n";
     std::cout << "Published versions: " << stack.versions() << '\n';
     for (int i = 0; i < readers_count; ++i) {
-        std::cout << "Reader #" << i + 1 << ": " << version_total[i]
-                  << " different versions, " << read_total[i] << " checks\n";
+        std::cout << "Reader #" << i + 1 << ": " << seen[i]
+                  << " different versions, " << checks[i] << " checks\n";
     }
     std::cout << "Bad snapshots: " << bad << '\n';
     if (measurements) {
-        std::cout << "Memory average/peak: " << sum / measurements << "/" << maximum << " KB\n";
+        std::cout << "Memory average/peak: " << sum / measurements << "/" << peak << " KiB\n";
     } else {
         std::cout << "Memory: no successful measurements\n";
     }
-    stack.destroy_all();
+    return 0;
 }

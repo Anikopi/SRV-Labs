@@ -1,22 +1,22 @@
-2026-12-13T20:16:44+03:00
-Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
-Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
-7ec63b1fd67e3ca6785eaafc983f165998914dde35f195a6cf971b9fa1dd7d2d  CMakeLists.txt
-88b2796079837b732a516d28976a819b9143f4c572588be50eb50091f0b2e978  main.cpp
+2026-12-18T19:42:40+03:00
+Windows 11 x64 (26300.10251) | cmake version 4.4.4 | Ninja 1.13.2 | g++ (GCC) 16.2.0
+Working directory: repository root. SHA-256 on disk.
+7ec63b1fd67e3ca6785eaafc983f165998914dde35f195a6cf971b9fa1dd7d2d  LabX/CMakeLists.txt
+78fe5ad0326e6c4c3d70d308c03afd731a324cdb76f6bbeeb8dfd35b922d18a9  LabX/main.cpp
 $ cmake -S LabX -B LabX/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
 Exit code: 0
 $ cmake --build LabX/build-debug -j 4
 Exit code: 0
-70aa9a4cefacdae580ae17c1bef3a2eee02bc1b668531096e0d3cc8695cce125  Debug/main.exe
-$ cmake -S LabX -B LabX/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+ac0f23cc85b041706ac78945aa41b53e26c675fe1a7059441902dba76560028f  LabX/build-debug/main.exe
+$ cmake -S LabX -B LabX/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 Exit code: 0
-$ cmake --build LabX/build-release -j 4
+$ cmake --build LabX/build -j 4
 Exit code: 0
-5a69df3427de196fc63047ffa440a71beb0653b4475419a8c742c49ea77911a8  Release/main.exe
+159f98d811a331d4977f3916f3a480de0e0818543ca15cefe3f4e580fa0ce751  LabX/build/main.exe
+$ g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -fsyntax-only LabX/main.cpp
+No diagnostics.
+Exit code: 0
 
-$ g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only LabX/main.cpp
-Exit code: 0
-
-Normalized SHA-256 (Git LF) for files checked out with CRLF. Original hashes above use disk bytes.
-5f0fe5654f717bc6206a94f70db9cab45b3046ef82654e5748b23c85ef62346e  CMakeLists.txt
-90244186b5a36d52186583eb9181e197fc51cdd4cc91263c80bf745010602c89  main.cpp
+SHA-256 with LF line endings (Git).
+5f0fe5654f717bc6206a94f70db9cab45b3046ef82654e5748b23c85ef62346e  LabX/CMakeLists.txt
+401fabb276ce83205f3db0a403fee6e8dd3228192ee41651897c21fbf165307e  LabX/main.cpp

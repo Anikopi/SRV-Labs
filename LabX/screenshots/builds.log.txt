@@ -1,12 +1,13 @@
-ЛРX. Оба журнала получены 12.12.2026 из одной сборки Release.
-Windows 11, Ninja, GCC 16.2.0 (MinGW-w64), CMake 4.4.4.
-run.log.txt — первый запуск. run_repeat.log.txt — повторный запуск того же main.exe.
-Параметры обоих запусков: N = 100, h = 0,04, seed = 5207, четыре читателя, 5 с.
-Команды сборки и запуска из корня репозитория:
+Лабораторная №X. 18.12.2026
+Windows 11 x64, CMake 4.4.4, Ninja 1.13.2, GCC 16.2.0 (MinGW-w64).
+Из папки с LabX выполните в PowerShell
+
 cmake -S LabX -B LabX/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build LabX/build
 .\LabX\build\main.exe
-SHA-256 файлов на момент обоих запусков:
-main.cpp: 88B2796079837B732A516D28976A819B9143F4C572588BE50EB50091F0B2E978
-CMakeLists.txt: 7EC63B1FD67E3CA6785EAAFC983F165998914DDE35F195A6CF971B9FA1DD7D2D
-main.exe: 5A69DF3427DE196FC63047FFA440A71BEB0653B4475419A8C742C49EA77911A8
+
+Для второго запуска повторите последнюю команду. Аргументы не нужны.
+В каталоге screenshots сохранены оба запуска одного файла Release.
+run.log.txt и run.png относятся к первому запуску, run_repeat.log.txt и run_repeat.png ко второму.
+Вывод обоих окон и коды завершения приведены в console.log.txt.
+Сведения о сборке и SHA-256 приведены в build-check.log.txt, запуск Debug в checks.log.txt.

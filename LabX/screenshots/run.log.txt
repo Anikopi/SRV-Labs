@@ -1,8 +1,8 @@
 Stress test: N=100, step=0.04, seed=5207, time=5 sec
-Published versions: 806
-Reader #1: 806 different versions, 27179039 checks
-Reader #2: 806 different versions, 27413755 checks
-Reader #3: 806 different versions, 26783940 checks
-Reader #4: 806 different versions, 27128053 checks
+Published versions: 317
+Reader #1: 317 different versions, 19764792 checks
+Reader #2: 316 different versions, 19809201 checks
+Reader #3: 316 different versions, 22177983 checks
+Reader #4: 316 different versions, 22359339 checks
 Bad snapshots: 0
-Memory average/peak: 5806/5920 KB
+Memory average/peak: 5002/5076 KiB
